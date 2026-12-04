@@ -31,6 +31,7 @@ const dmZigbee  = require('./lib/devicemgmt.js');
 const localConfig = require('./lib/localConfig');
 const ZigbeeController = require('./lib/zigbeecontroller');
 const StatesController = require('./lib/statescontroller');
+const { registerUsedResource } = require('./lib/usedResources');
 
 // ioroker components
 const adapterCore = require('@iobroker/adapter-core'); // Get common adapter utils
@@ -599,6 +600,11 @@ class Zigbee extends adapterCore.Adapter {
     async onZigbeeAdapterReady() {
         this.reconnectTimer && this.clearTimeout(this.reconnectTimer);
         this.log.info(`Zigbee started`);
+        // report the serial port of a local coordinator to js-controller 8+ (a network coordinator has tcp://...)
+        const coordinatorPath = this.zbController.herdsmanSettings?.transport?.path;
+        if (typeof coordinatorPath === 'string' && coordinatorPath && !coordinatorPath.includes('://')) {
+            registerUsedResource(this, 'serialPort', { port: coordinatorPath }).catch(() => {});
+        }
         // https://github.com/ioBroker/ioBroker.zigbee/issues/668
         const extPanIdFix = this.config.extPanIdFix ? this.config.extPanIdFix : false;
         if (!extPanIdFix) {
