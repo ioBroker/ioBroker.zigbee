@@ -1386,7 +1386,7 @@ class Zigbee extends adapterCore.Adapter {
      * @param {Record<string, string | number>} data the resource, e.g. { port: '/dev/ttyACM0' }
      * @returns {Promise<boolean>} true if js-controller registered it
      */
-    async function registerUsedResourceWrapper(type, data) {
+    async registerUsedResourceWrapper(type, data) {
         const USED_RESOURCES_FEATURE = 'CONTROLLER_USED_RESOURCES';
         if (typeof this.supportsFeature !== 'function') return false;
         if (this.supportsFeature(USED_RESOURCES_FEATURE)) {
