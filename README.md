@@ -147,7 +147,7 @@ You can thank the authors by these links:
 
 -----------------------------------------------------------------------------------------------------
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.6.2 (2026-12-06)
 * (schimi1983) Smoke and water leak sensors get the roles the device detector expects (sensor.alarm.fire / sensor.alarm.flood)
 * (MikeFTV) OTA: one write to info.ota or info.ota_available runs one scan or one update per device instead of two (#3059)
 * (schimi1983) Bugfixes
@@ -183,15 +183,6 @@ You can thank the authors by these links:
 ### 3.4.11 (2026-06-27)
 * Bugfix - boolean in native
 *
-
-### 3.4.10 (2026-06-27)
-* DM-Utils 3.x
-* improved device manager support
-* fixed Developer Tab
-* ZHC 26.73.0
-* ZH 10.5.0
-* default model options for BSD-2
-* additional role definitions
 
 Older changelog entries can be found [here](CHANGELOG_OLD.md).
 
