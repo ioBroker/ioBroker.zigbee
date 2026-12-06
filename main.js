@@ -652,6 +652,8 @@ class Zigbee extends adapterCore.Adapter {
             }
         }
 
+        if (this.ZigbeeOptions.isSerial) this.registerUsedResourceWrapper(`serialPort`, this.ZigbeeOptions.sp.port);
+
         await this.setState('info.connection', true, true);
 
         for (const id of await this.syncAllDeviceStates(false)) {
@@ -890,6 +892,7 @@ class Zigbee extends adapterCore.Adapter {
                 rtscts: setRtscts,
                 adapter: adapterType,
             },
+            isSerial: !(port ?? '').toLowerCase().startsWith('tcp'),
             transmitpower: this.transmitPower,
             dbDir: dbDir,
             dbPath: 'shepherd.db',
@@ -1373,7 +1376,34 @@ class Zigbee extends adapterCore.Adapter {
         this.stController.updateCoordinatorIEEE(coordinatorinfo.ieee);
         return coordinatorinfo;
     }
+
+    /**
+     * Report a resource this instance uses to js-controller, which lists it per host and warns when it is used twice.
+     * Does nothing on a js-controller without the registry.
+     *
+     * @param {ioBroker.Adapter} adapter the adapter instance
+     * @param {'tcpPort' | 'udpPort' | 'serialPort'} type the resource type
+     * @param {Record<string, string | number>} data the resource, e.g. { port: '/dev/ttyACM0' }
+     * @returns {Promise<boolean>} true if js-controller registered it
+     */
+    async registerUsedResourceWrapper(type, data) {
+        const USED_RESOURCES_FEATURE = 'CONTROLLER_USED_RESOURCES';
+        if (typeof this.supportsFeature !== 'function') return false;
+        if (this.supportsFeature(USED_RESOURCES_FEATURE)) {
+            try {
+                await this.registerUsedResource(type, data);
+                return true;
+            } catch (err) {
+                this.log.warn(`Cannot report the used ${type} ${JSON.stringify(data)} to js-controller: ${err.message}`);
+                return false;
+            }
+        }
+    }
+
+
+
 }
+
 
 
 
