@@ -93,7 +93,7 @@ const connectionStatus = {
 
 function keepAlive(callback) {
     const responseTimeout = setTimeout(function() {
-        UpdateAdapterAlive(false); }, 100);
+        UpdateAdapterAlive(false); }, 300);
     sendTo(namespace, 'aliveCheck', {}, function(msg) {
         clearTimeout(responseTimeout);
         UpdateAdapterAlive(true);
