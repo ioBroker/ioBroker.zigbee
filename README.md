@@ -147,9 +147,8 @@ You can thank the authors by these links:
 
 -----------------------------------------------------------------------------------------------------
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.6.3 (2026-12-07)
 * (asgothian) Fix crash at startup
-
 
 ### 3.6.2 (2026-12-06)
 * (schimi1983) Smoke and water leak sensors get the roles the device detector expects (sensor.alarm.fire / sensor.alarm.flood)
@@ -183,10 +182,6 @@ You can thank the authors by these links:
 * (asgothian) ZH 10.6, ZHC 26.86
 * (asgothian) Additional UI / DevMgr options
 * (asgothian) Option to modify device Datapoint parameters
-
-### 3.4.11 (2026-06-27)
-* Bugfix - boolean in native
-*
 
 Older changelog entries can be found [here](CHANGELOG_OLD.md).
 
