@@ -95,6 +95,7 @@ class Zigbee extends adapterCore.Adapter {
         //this.deviceDebug = new DeviceDebug(this);
         this.debugActive = true;
         this.onreadycount = 1;
+        this.zigbeeOptions = {};
 
         this.plugins = [
             //this.deviceDebug,
@@ -194,7 +195,7 @@ class Zigbee extends adapterCore.Adapter {
         // prime the device name cache before the zigbee subsystem starts logging, so devLabel
         // resolves the stored (default) device names from the first log line on
         await this.stController.loadDeviceNameCache();
-        const zigbeeOptions = this.getZigbeeOptions();
+        this.zigbeeOptions = this.getZigbeeOptions();
         this.zbController = new ZigbeeController(this);
 
         this.zbController.on('log', this.onLog.bind(this));
@@ -226,10 +227,10 @@ class Zigbee extends adapterCore.Adapter {
         //this.zbController.on('unstash_error', this.stController.stashErrors.bind(this.stController));
         this.zbController.on('stash_unknown_model', this.stController.stashUnknownModel.bind(this.stController));
 
-        this.zbController.configure(zigbeeOptions);
+        this.zbController.configure(this.zigbeeOptions);
         this.zbController.debugActive = this.debugActive;
         this.stController.debugActive = this.debugActive;
-        await this.callPluginMethod('configure', [zigbeeOptions]);
+        await this.callPluginMethod('configure', [this.zigbeeOptions]);
 
         // elevated debug handling
         // this.deviceDebug.start(this.stController, this.zbController);
@@ -652,7 +653,7 @@ class Zigbee extends adapterCore.Adapter {
             }
         }
 
-        if (this.ZigbeeOptions.isSerial) this.registerUsedResourceWrapper(`serialPort`, this.ZigbeeOptions.sp.port);
+        if (this.zigbeeOptions.isSerial) this.registerUsedResourceWrapper(`serialPort`, this.zigbeeOptions?.sp?.port ?? '');
 
         await this.setState('info.connection', true, true);
 
