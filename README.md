@@ -147,6 +147,10 @@ You can thank the authors by these links:
 
 -----------------------------------------------------------------------------------------------------
 ## Changelog
+### **WORK IN PROGRESS**
+* (asgothian) Fix crash at startup
+
+
 ### 3.6.2 (2026-12-06)
 * (schimi1983) Smoke and water leak sensors get the roles the device detector expects (sensor.alarm.fire / sensor.alarm.flood)
 * (MikeFTV) OTA: one write to info.ota or info.ota_available runs one scan or one update per device instead of two (#3059)
