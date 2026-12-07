@@ -147,6 +147,8 @@ You can thank the authors by these links:
 
 -----------------------------------------------------------------------------------------------------
 ## Changelog
+### **WORK IN PROGRESS**
+
 ### 3.6.3 (2026-12-07)
 * (asgothian) Fix crash at startup
 
