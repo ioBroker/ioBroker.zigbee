@@ -195,6 +195,7 @@ class Zigbee extends adapterCore.Adapter {
         // resolves the stored (default) device names from the first log line on
         await this.stController.loadDeviceNameCache();
         const zigbeeOptions = this.getZigbeeOptions();
+        this.ZigbeeOptions = zigbeeOptions;
         this.zbController = new ZigbeeController(this);
 
         this.zbController.on('log', this.onLog.bind(this));
@@ -652,7 +653,7 @@ class Zigbee extends adapterCore.Adapter {
             }
         }
 
-        if (this.ZigbeeOptions.isSerial) this.registerUsedResourceWrapper(`serialPort`, this.ZigbeeOptions.sp.port);
+        if (this.ZigbeeOptions.isSerial) this.registerUsedResourceWrapper(`serialPort`, { port: this.ZigbeeOptions.sp.port });
 
         await this.setState('info.connection', true, true);
 
