@@ -149,6 +149,7 @@ You can thank the authors by these links:
 ## Changelog
 ### **WORK IN PROGRESS**
 * (ray87) Fix adapter crash when device_query or a composite state is written without a `from` (e.g. via `iobroker state set`)
+* (@GermanBluefox) Reports to the system health of admin 8.4: failed interviews, unsupported devices and external converters that cannot be loaded
 
 ### 3.6.3 (2026-12-07)
 * (asgothian) Fix crash at startup
