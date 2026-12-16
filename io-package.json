@@ -152,7 +152,8 @@
     "loglevel": "info",
     "type": "hardware",
     "supportedMessages": {
-      "deviceManager": true
+      "deviceManager": true,
+      "health": true
     },
     "adminUI": {
       "config": "materialize",

@@ -31,6 +31,7 @@ const dmZigbee  = require('./lib/devicemgmt.js');
 const localConfig = require('./lib/localConfig');
 const ZigbeeController = require('./lib/zigbeecontroller');
 const StatesController = require('./lib/statescontroller');
+const { healthFindings } = require('./lib/health');
 
 // ioroker components
 const adapterCore = require('@iobroker/adapter-core'); // Get common adapter utils
@@ -96,6 +97,8 @@ class Zigbee extends adapterCore.Adapter {
         this.debugActive = true;
         this.onreadycount = 1;
         this.zigbeeOptions = {};
+        // external converters which could not be loaded at the start, for the system health of admin
+        this.externalConverterErrors = [];
 
         this.plugins = [
             //this.deviceDebug,
@@ -135,8 +138,48 @@ class Zigbee extends adapterCore.Adapter {
                     this.sendTo(obj.from, obj.command, rv, obj.callback);
                     break;
                 }
+                case 'getHealth': {
+                    // the system health of admin: from what the adapter knows, nothing is sent to the devices
+                    if (obj.callback) {
+                        let rv;
+                        try {
+                            rv = await this.getHealthFindings();
+                        } catch (e) {
+                            rv = { error: e && e.message ? e.message : String(e) };
+                        }
+                        this.sendTo(obj.from, obj.command, rv, obj.callback);
+                    }
+                    break;
+                }
             }
         }
+    }
+
+    async getHealthFindings() {
+        const devices = [];
+        const zbController = this.zbController;
+        if (zbController && zbController.herdsmanStarted) {
+            for (const device of zbController.getClientIterator(false)) {
+                if (zbController.disabledDevices.has(device.ieeeAddr)) continue;
+                let mapped;
+                if (device.interviewState === 'SUCCESSFUL') {
+                    try {
+                        mapped = await zigbeeHerdsmanConverters.findByDevice(device, false);
+                    }
+                    catch {
+                        // no definition
+                    }
+                }
+                devices.push({
+                    id: utils.zbIdorIeeetoAdId(this, device.ieeeAddr, true),
+                    label: devLabel(this, device.ieeeAddr, mapped ? mapped.model : device.modelID),
+                    modelID: device.modelID,
+                    interviewState: device.interviewState,
+                    supported: !!mapped,
+                });
+            }
+        }
+        return healthFindings({ devices, converterErrors: this.externalConverterErrors });
     }
 
     sendError(error, message) {
@@ -328,6 +371,7 @@ class Zigbee extends adapterCore.Adapter {
             };
 
             const mN = this.checkExternalConverterExists(moduleName.trim());
+            if (!mN) this.externalConverterErrors.push({ file: moduleName.trim(), kind: 'notFound' });
 
             if (mN) {
                 const converterCode = fs.readFileSync(mN, {encoding: 'utf8'}).toString();
@@ -358,6 +402,7 @@ class Zigbee extends adapterCore.Adapter {
                 if (modifiedCode.indexOf('module.exports') < 0) {
                     converterLoaded = false;
                     this.log.error(`converter does not export any converter array, please add 'module.exports' statement to ${mN}`);
+                    this.externalConverterErrors.push({ file: mN, kind: 'noExport' });
                 }
                 if (converterLoaded) {
                     try {
@@ -382,6 +427,7 @@ class Zigbee extends adapterCore.Adapter {
                     }
                     catch (e) {
                         this.log.error(`Unable to apply converter from module: ${mN} - the code does not run: ${e}`);
+                        this.externalConverterErrors.push({ file: mN, kind: 'error', error: e && e.message ? e.message : String(e) });
                     }
                 }
                 else
@@ -392,6 +438,7 @@ class Zigbee extends adapterCore.Adapter {
     }
 
     applyExternalConverters() {
+        this.externalConverterErrors = [];
         for (const definition of this.getExternalDefinition()) {
             const toAdd = definition;
             try {
