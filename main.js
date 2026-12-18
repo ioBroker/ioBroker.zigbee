@@ -653,7 +653,10 @@ class Zigbee extends adapterCore.Adapter {
             }
         }
 
-        if (this.zigbeeOptions.isSerial) this.registerUsedResourceWrapper(`serialPort`, this.zigbeeOptions?.sp?.port ?? '');
+        const serialPort = this.zigbeeOptions.sp?.port;
+        if (this.zigbeeOptions.isSerial && typeof serialPort === 'string' && serialPort.trim()) {
+            this.registerUsedResourceWrapper('serialPort', { port: serialPort });
+        }
 
         await this.setState('info.connection', true, true);
 
