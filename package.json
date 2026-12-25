@@ -19,7 +19,7 @@
     }
   ],
   "engines": {
-    "node": "^22.2.0 || ^24 || >=26.0.0 <=26.2.0"
+    "node": "^22.12.0 || ^24 || >=26.0.0 <=26.2.0"
   },
   "optionalDependencies": {
     "serialport": "^13.0.0"
@@ -29,8 +29,8 @@
     "@iobroker/dm-utils": "^3.0.17",
     "humanize-duration": "^3.33.2",
     "tar": "^7.5.2",
-    "zigbee-herdsman": "^11.2.0",
-    "zigbee-herdsman-converters": "^26.139.0"
+    "zigbee-herdsman": "^11.4.0",
+    "zigbee-herdsman-converters": "^26.146.0"
   },
   "description": "Zigbee devices",
   "devDependencies": {

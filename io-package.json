@@ -332,6 +332,7 @@
     "reconnectCount": 5,
     "reconnectDelay": 10,
     "reconnectProbeDelay": 0,
+    "stashErrorTimeout": 24,
     "tilesingleaction": true,
     "devmgrsingleaction": false
   },

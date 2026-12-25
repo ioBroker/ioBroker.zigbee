@@ -69,10 +69,11 @@ const networkOptions = {
 
 
 const savedSettings = [
-    'port', 'panID', 'channel', 'disableLed', 'countDown', 'groups', 'extPanID', 'precfgkey', 'transmitPower','useNewCompositeStates',
-    'adapterType', 'debugHerdsman', 'disableBackup', 'external', 'restoreGroupsOnRejoin', 'otaOverrideIndex', 'startWithInconsistent','pingTimeout','listDevicesAtStart',
-    'warnOnDeviceAnnouncement', 'baudRate', 'flowCTRL', 'autostart', 'readAtAnnounce', 'startReadDelay', 'readAllAtStart','pingCluster',
-    'availableUpdateTime', 'readBrightnessAndState', 'dynamicUI', 'reconnectCount','reconnectDelay', 'reconnectProbeDelay', 'tilesingleaction', 'devmgrsingleaction'
+    'port', 'panID', 'channel', 'disableLed', 'countDown', 'groups', 'extPanID', 'precfgkey', 'transmitPower', 'useNewCompositeStates',
+    'adapterType', 'debugHerdsman', 'disableBackup', 'external', 'restoreGroupsOnRejoin', 'otaOverrideIndex', 'startWithInconsistent',
+    'pingTimeout','listDevicesAtStart','warnOnDeviceAnnouncement', 'baudRate', 'flowCTRL', 'autostart', 'readAtAnnounce', 'startReadDelay',
+    'readAllAtStart', 'pingCluster', 'availableUpdateTime', 'readBrightnessAndState', 'dynamicUI', 'reconnectCount','reconnectDelay',
+    'reconnectProbeDelay', 'tilesingleaction', 'devmgrsingleaction', 'stashErrorTimeout'
 ];
 const lockout = {
     timeoutid:undefined,
