@@ -905,7 +905,8 @@
                     </div>
                     <div class="input-field col s12 m6 l4 col-warnOnDeviceAnnouncement">
                         <input id="warnOnDeviceAnnouncement" type="checkbox" class="value" />
-                        <label class="translate" for="warnOnDeviceAnnouncement">Log warning on Zigbee device announcement</label>
+                        <label class="translate" for="warnOnDeviceAnnouncement">Log warning on Zigbee device
+                            announcement</label>
                     </div>
                     <div class="input-field col s12 m6 l4 col-disableBackup">
                         <input id="disableBackup" type="checkbox" class="value" />
@@ -941,7 +942,8 @@
                     <h6 class="translate">Firmware updates (OTA)</h6>
                     <div class="input-field col s12 m6 l4">
                         <input id="otaOverrideIndex" type="text" class="value" />
-                        <label class="translate" for="otaOverrideIndex">Own firmware list (file or URL, optional)</label>
+                        <label class="translate" for="otaOverrideIndex">Own firmware list (file or URL,
+                            optional)</label>
                     </div>
                 </div>
                 <div class="row">
@@ -964,7 +966,8 @@
                     </div>
                     <div class="input-field col s12 m6 l4">
                         <input id="restoreGroupsOnRejoin" type="checkbox" class="value" />
-                        <label class="translate" for="restoreGroupsOnRejoin">Restore group memberships after device rejoin</label>
+                        <label class="translate" for="restoreGroupsOnRejoin">Restore group memberships after device
+                            rejoin</label>
                     </div>
                     <div class="input-field col s12 m6 l4 col-useNewCompositeStates">
                         <input id="useNewCompositeStates" type="checkbox" class="value" />
@@ -990,9 +993,15 @@
                         <input id="reconnectProbeDelay" type="number" min="0" max="5000" class="value" />
                         <label class="translate" for="reconnectProbeDelay">Pause before reconnect (ms)</label>
                     </div>
-                    <div class="input-field col s12 m12 l12 col-checkbox admin-tooltip-icon translateT" title="SettingsExclude">
+                    <div class="input-field col s12 m6 l4 col-readBrightnessAndState">
+                        <input id="stashErrorTimeout" type="number" min="0" max="48" class="value" />
+                        <label class="translate" for="stashErrorTimeout">Hide repeated errors (hr)</label>
+                    </div>
+                    <div class="input-field col s12 m12 l12 col-checkbox admin-tooltip-icon translateT"
+                        title="SettingsExclude">
                         <input id="startWithInconsistent" type="checkbox" class="value" />
-                        <label class="translate" for="startWithInconsistent">Start despite inconsistent configuration (not recommended)</label>
+                        <label class="translate" for="startWithInconsistent">Start despite inconsistent configuration
+                            (not recommended)</label>
                     </div>
                 </div>
                 <div class="row">
@@ -1088,8 +1097,9 @@
                         </label>
                     </div>
                     <div class="input-field col s12 m6 l8">
-                        <a id="scan" class="waves-effect waves-light btn" data-target='channel_a'><img class="img-btn translateT"
-                                src="img/channel_scan.png" title="Scan the Zigbee channels for interference"></a>
+                        <a id="scan" class="waves-effect waves-light btn" data-target='channel_a'><img
+                                class="img-btn translateT" src="img/channel_scan.png"
+                                title="Scan the Zigbee channels for interference"></a>
                         <p class="translate">ChannelChangeText</p>
                     </div>
                 </div>
@@ -1112,15 +1122,18 @@
                 <div class="row">
                     <div class="col">
                         <a id="test-btn" class="waves-effect waves-light white-text btn"><img class="img-btn translateT"
-                                src="img/test_port.png" title="Test the connection to the coordinator (only while Zigbee is stopped)"></a>&nbsp;
+                                src="img/test_port.png"
+                                title="Test the connection to the coordinator (only while Zigbee is stopped)"></a>&nbsp;
                         <a id="show_test_run" class="waves-effect waves-light blue btn"><img class="img-btn translateT"
-                                src="img/start_stop.png" title="Start or stop the Zigbee network manually for a test"></a>&nbsp;
+                                src="img/start_stop.png"
+                                title="Start or stop the Zigbee network manually for a test"></a>&nbsp;
                         <a id="readNVRam-btn" class="waves-effect waves-light btn"><img class="img-btn translateT"
                                 src="img/nvram_read.png" title="Read the network backup from the coordinator"></a>&nbsp;
                         <a id="deleteNVRam-btn" class="waves-effect waves-light btn"><img class="img-btn translateT"
                                 src="img/nvram_delete.png" title="Delete the saved network backup file"></a>&nbsp;
-                        <a id="reset-btn" class="waves-effect waves-light white-text btn translate"><img class="img-btn translateT"
-                                src="img/reset.png" title="Reset the coordinator (asks for soft or hard reset)"></a>&nbsp;
+                        <a id="reset-btn" class="waves-effect waves-light white-text btn translate"><img
+                                class="img-btn translateT" src="img/reset.png"
+                                title="Reset the coordinator (asks for soft or hard reset)"></a>&nbsp;
                         <a id="restore-backup-btn" class="waves-effect waves-light white-text btn translate"><img
                                 class="img-btn translateT" src="img/restore_backup.png"
                                 title="Restore the coordinator from a backup"></a>&nbsp;
@@ -1137,7 +1150,8 @@
                 <div id="develop" class="row col s12">
                     <div class="row">
                         <div class="col s12 m12 l12">
-                            <h6 class="translate">This page is needed only for advanced users that like to extend adapter functionalities!</h6>
+                            <h6 class="translate">This page is needed only for advanced users that like to extend
+                                adapter functionalities!</h6>
                         </div>
                     </div>
                     <div class="row">
@@ -1152,7 +1166,8 @@
                             </p>
                             <p><span class="translate">Please contribute your discoveries</span>&nbsp;(<a
                                     href="https://github.com/Koenkk/zigbee-herdsman-converters" target="_blank">
-                                    zigbee-herdsman-converters</a>)&nbsp;<span class="translate">to make it available for other user too</span>.
+                                    zigbee-herdsman-converters</a>)&nbsp;<span class="translate">to make it available
+                                    for other user too</span>.
                             </p>
                         </div>
                         <div class="col s12 m6 l6">
@@ -1315,7 +1330,8 @@
                         <div id="dev-action-card" class=".center-align blue card-panel">
                             <div class="card-content white-text">
                                 <h5 id="devActResult" class="card-title"></h5>
-                                <p id="devInfoMsg" class="translate">Select your settings. Then click RUN to send command to your Zigbee device.</p>
+                                <p id="devInfoMsg" class="translate">Select your settings. Then click RUN to send
+                                    command to your Zigbee device.</p>
                             </div>
                             <div class="card-action">
                                 <a id="dev-send-btn"
@@ -1603,7 +1619,8 @@
             <div class="modal-footer">
                 <div id="cforcediv" class="forcedelete">
                     <input id="cforce" type="checkbox" class="value" />
-                    <label class="translate" for="cforce">Force removed states with custom configuration (history, upnp, etc.)</label>
+                    <label class="translate" for="cforce">Force removed states with custom configuration (history, upnp,
+                        etc.)</label>
                 </div>
                 <a name="yes" href="#!"
                     class="modal-action modal-close waves-effect waves-green btn green translate">Yes</a>
@@ -1618,7 +1635,8 @@
             <div class="modal-footer">
                 <div id="cforcediv" class="forcedelete">
                     <input id="cforce_rebuild" type="checkbox" class="value" />
-                    <label class="translate" for="cforce_rebuild">Force update all roles to adapter defined roles</label>
+                    <label class="translate" for="cforce_rebuild">Force update all roles to adapter defined
+                        roles</label>
                 </div>
                 <a name="yes" href="#!"
                     class="modal-action modal-close waves-effect waves-green btn green translate">Yes</a>
@@ -1721,7 +1739,8 @@
                             <label for="filterPrvChild" style="pointer-events: auto;">
                                 <input style="pointer-events: none;" id="filterPrvChild" type="checkbox"
                                     class="filled-in" />
-                                <span style="pointer-events: none; color:#555555;" class="translate">Previous Parents</span>
+                                <span style="pointer-events: none; color:#555555;" class="translate">Previous
+                                    Parents</span>
                             </label>
                         </div>
                         <div id="filterMeshTgl" class="input-field col s12 admin-tooltip-icon translateT"
@@ -1792,7 +1811,8 @@
                     <div class="row">
                         <div class="col s9 input-field">
                             <input id="unbind_from_coordinator" type="checkbox" class="value" />
-                            <label class="translate" for="unbind_from_coordinator">Unbind remote from Coordinator (necessary for some remotes like HUE Dimmer Switch)</label>
+                            <label class="translate" for="unbind_from_coordinator">Unbind remote from Coordinator
+                                (necessary for some remotes like HUE Dimmer Switch)</label>
                         </div>
                     </div>
                 </div>

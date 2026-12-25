@@ -167,19 +167,6 @@ class Zigbee extends adapterCore.Adapter {
         } */
     }
 
-    // Error-level output of filterError. With a stash key, repeated identical errors
-    // (e.g. every failed send to an unreachable device, one per ~5 seconds) are collected
-    // by the states controller instead of flooding the log: the first one is logged as an
-    // error, the repeats only update the counter shown in the errors view of the admin
-    // tab and in info.lasterror. The caller clears the key once the cause is resolved.
-    logFilteredError(stashKey, text, error, timeout) {
-        if (stashKey && this.stController) {
-            this.stController.stashErrors(stashKey, text, error, timeout);
-        } else {
-            this.log.error(text);
-        }
-    }
-
     async onReady() {
 
         const dbActive = await this.getForeignState(`system.adapter.${this.namespace}.logLevel`);
