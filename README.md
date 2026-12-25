@@ -150,6 +150,8 @@ You can thank the authors by these links:
 ### **WORK IN PROGRESS**
 * (reloxx13) Fix reporting of local coordinator serial ports to js-controller 8.
 * (ray87) Fix adapter crash when device_query or a composite state is written without a `from` (e.g. via `iobroker state set`)
+* (asgothian) Fix unable to start the adapter with conbee / conbee II
+* (asgothian)  ZH11.4, ZHC26.146
 
 ### 3.6.3 (2026-12-07)
 * (asgothian) Fix crash at startup
