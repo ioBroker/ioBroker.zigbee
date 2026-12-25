@@ -1,9 +1,22 @@
 {
   "common": {
     "name": "zigbee",
-    "version": "3.6.3",
+    "version": "3.6.4",
     "declareUsedResources": true,
     "news": {
+      "3.6.4": {
+        "en": "Fix reporting of local coordinator serial ports to js-controller 8.\nFix adapter crash when device_query or a composite state is written without a `from` (e.g. via `iobroker state set`)\nFix unable to start the adapter with conbee / conbee II\nZH11.4, ZHC26.146",
+        "de": "Korrigiert die Meldung serieller Ports an JS-Controller 8.\nAdapterabsturz behoben, wenn device_query oder ein Composite State ohne `from` geschrieben wurde (z. B. via `iobroker state set`)\nFix startet den Adapter nicht mit conbee/conbee II\nZH11.4, ZHC26,146",
+        "ru": "Исправить сообщение о последовательных портах локального координатора в js-controller 8.\nИсправьте сбой адаптера, когда device_query или составное состояние записываются без символа `from` (например, через `iobroker state set`)\nИсправление: невозможно запустить адаптер с помощью conbee /conbee II\nЖХ11.4, ЖК26.146",
+        "pt": "Corrige o relatório de portas seriais locais ao js-controller 8.\nCorrige a falha do adaptador quando device_query ou um estado composto é escrito sem `from` (ex: `iobroker state set`)\nFix: não inicie o adaptador com conbee/conbee II\nZH1.4, ZHC26.146",
+        "nl": "Rapportage van de seriële poorten van de lokale coördinator naar js-controller 8 repareren.\nAdaptercrash herstellen wanneer device_query of een samengestelde status zonder `from` wordt geschreven (bijvoorbeeld via `iobroker state set`)\nFix kon de adapter niet starten met conbee/conbee II\nZH11.4, ZHC26.146",
+        "fr": "Corrigé le signalement des ports série du coordinateur local à JS-Controller 8.\nCorriger un crash de l'adaptateur lorsque device_query ou un état composite est écrit sans « from » (par exemple via « iobroker state set »)\nImpossible de démarrer l'adaptateur avec Conbee/Conbee II\nZH11.4, ZHC26,146",
+        "it": "Risolto il problema delle porte seriali locali a js-controller 8.\nRisolve il crash dell'adattatore quando device_query o uno stato composito è scritto senza «from»\nRisolto l'errore di avvio con conbee/conbee II\nZH 1.4, ZHC 26.146",
+        "es": "Corregir el informe de los puertos serie del coordinador local a JS-Controller 8.\nSolucionar un fallo del adaptador cuando device_query o un estado compuesto se escribe sin `de` (p. ej., mediante `iobroker state set`)\nFix no puede iniciar el adaptador con conbee/conbee II\nZH11,4, ZHC26146",
+        "pl": "Napraw raportowanie portów szeregowych koordynatora lokalnego do kontrolera js 8.\nNapraw awarię adaptera, gdy device_query lub stan złożony jest zapisywany bez `from` (np. poprzez `iobroker state set`)\nNapraw brak możliwości uruchomienia adaptera z conbee/conbee II\nZH11.4, ZHC26.146",
+        "uk": "Виправлено звіт про послідовні порти локального координатора на js-контролер 8.\nВиправлено помилку адаптера, коли device_query або композитний стан записується без `from` (наприклад, через ``набір станів iobroker»)\nВиправлено неможливість запуску адаптера з conbee/conbee II\nЖ11.4, ЖЦ26.146",
+        "zh-cn": "修复了向 js-controller 8 报告本地协调器串行端口的问题。\n修复在写入 device_query 或复合状态时出现的适配器崩溃问题（例如，通过 “iobroker 状态集”）\n修复无法使用 conbee/conbee II 启动适配器的问题\nZH11.4、ZHC26.146"
+      },
       "3.6.3": {
         "en": "Fix crash at startup",
         "de": "Startabsturz beheben",
@@ -81,19 +94,6 @@
         "pl": "Nazwy urządzeń w komunikatach (# 2735)\nBugfix - nieznany klaster dla nowych urządzeń\nBugfix - urządzenia Shelly gen4\nróżne poprawki błędów\naktualizacji menedżera urządzeń\nZH 10.6, ZHC 26.86\nDodatkowe opcje UI / DevMgr\nOpcja zmiany parametrów Datapoint urządzenia\nWęzeł zrzutu 20\nAktualizacje zależności",
         "uk": "Прізвища пристроїв в повідомленнях (#2735)\nБугфікс - невідомий кластер для нових пристроїв\nПомилки - Пристрої Shelly gen4\nрізні fixes\nоновлення диспетчера пристроїв\nЗХ 10.6, ЗХК 26.86\nДодаткові параметри UI / DevMgr\nВаріант модифікації параметрів точки даних\nКраплі Node 20\nОновлення залежності",
         "zh-cn": "信件中的设备名称( # 2735)\nBugfix - 新设备未知集群\nBugfix - Shelly gen4 设备\n各种错误修正\n设备管理器更新\nZH 10.6, ZHC 26.86 (英语)\n额外的 UI / DevMgr 选项\n修改设备数据点参数的选项\n丢弃节点 20\n依赖性更新"
-      },
-      "3.4.11": {
-        "en": "Bugfix - boolean in native\n",
-        "de": "Bugfix – Boolescher Wert in nativer Implementierung\n",
-        "ru": "Исправлена ошибка — логическое значение в нативных настройках.\n",
-        "pt": "Correção de bug - booleano em nativo\n",
-        "nl": "Bugfix - booleaanse waarde in native\n",
-        "fr": "Correction de bug - booléen dans natif\n",
-        "it": "Correzione di bug - booleano in nativo\n",
-        "es": "Corrección de errores: booleano en nativo\n",
-        "pl": "Naprawiono błąd – wartość logiczna w natywnym\n",
-        "uk": "Виправлення помилки – логічне значення в нативному режимі\n",
-        "zh-cn": "Bugfix - 原生布尔值\n"
       }
     },
     "titleLang": {

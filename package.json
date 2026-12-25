@@ -1,6 +1,6 @@
 {
   "name": "iobroker.zigbee",
-  "version": "3.6.3",
+  "version": "3.6.4",
   "author": {
     "name": "Kirov Ilya",
     "email": "kirovilya@gmail.com"
@@ -88,5 +88,11 @@
     "release-minor": "release-script minor --yes --no-update-lockfile",
     "release-major": "release-script major --yes --no-update-lockfile",
     "translate": "translate-adapter"
+  },
+  "allowScripts": {
+    "@serialport/bindings-cpp@13.0.0": true,
+    "@serialport/bindings-cpp@13.0.1": true,
+    "esbuild@0.25.12": true,
+    "protobufjs@7.6.2": true
   }
 }

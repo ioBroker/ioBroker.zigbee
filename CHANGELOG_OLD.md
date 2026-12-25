@@ -1,4 +1,18 @@
 # Older changes
+## 3.5.4 (2026-07-26)
+* (asgothian) Bugfix on reversed extPanID
+* (krobipd) Bugfix on device query
+* (asgothian) updated documentation
+* Dropping Node 20
+* (kropipd) Device names in messages (#2735)
+* (asgothian) Bugfix - unknown cluster for new devices
+* (krobipd) Bugfix - Shelly gen4 Devices
+* (kropipd) various bugfixes
+* (asgothian) device manager updates
+* (asgothian) ZH 10.6, ZHC 26.86
+* (asgothian) Additional UI / DevMgr options
+* (asgothian) Option to modify device Datapoint parameters
+
 ## 3.4.11 (2026-06-27)
 * Bugfix - boolean in native
 *
