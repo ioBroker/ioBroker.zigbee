@@ -2,6 +2,7 @@
   "common": {
     "name": "zigbee",
     "version": "3.6.3",
+    "declareUsedResources": true,
     "news": {
       "3.6.3": {
         "en": "Fix crash at startup",

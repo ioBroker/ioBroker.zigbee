@@ -148,6 +148,7 @@ You can thank the authors by these links:
 -----------------------------------------------------------------------------------------------------
 ## Changelog
 ### **WORK IN PROGRESS**
+* (reloxx13) Fix reporting of local coordinator serial ports to js-controller 8.
 * (ray87) Fix adapter crash when device_query or a composite state is written without a `from` (e.g. via `iobroker state set`)
 
 ### 3.6.3 (2026-12-07)
