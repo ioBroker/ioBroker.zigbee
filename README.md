@@ -147,6 +147,11 @@ You can thank the authors by these links:
 
 -----------------------------------------------------------------------------------------------------
 ## Changelog
+### **WORK IN PROCESS**
+* (nonixnarrez) Fix multiple devices sharing the same image
+* (asgothian). Added device / model option: ignore_announce - set a specific device or model to not report / act on 'device_announce' messages.
+
+
 ### 3.6.4 (2026-12-25)
 * (reloxx13) Fix reporting of local coordinator serial ports to js-controller 8.
 * (ray87) Fix adapter crash when device_query or a composite state is written without a `from` (e.g. via `iobroker state set`)
