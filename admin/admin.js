@@ -2508,17 +2508,18 @@ function load(settings, onChange) {
 
 
     $('#add_group').click(function () {
-        const maxind = parseInt(Object.getOwnPropertyNames(groups || {}).reduce((a, b) => a > b ? a : b, 0));
-        addGroup(maxind + 1, 'Group ' + maxind + 1);
+        const nextId = Math.max(0, ...Object.keys(groups || {}).map(Number)) + 1;
+        addGroup(nextId, `Group ${nextId}`);
     });
 
     $('#add_grp_btn').click(function () {
-        const maxind = parseInt(Object.getOwnPropertyNames(groups || {}).reduce((a, b) => a > b ? a : b, 0));
-        addGroup(maxind + 1, 'Group ' + maxind + 1);
+        const nextId = Math.max(0, ...Object.keys(groups || {}).map(Number)) + 1;
+        addGroup(nextId, `Group ${nextId}`);
     });
 
     $('#code_pairing').click(function () {
         if (!$('#pairing').hasClass('pulse')) {
+            $('#codeentry a.btn[name=\'pair\']').unbind('click');
             $('#codeentry a.btn[name=\'pair\']').click(() => {
                 const code = $('#codeentry').find('input[id=\'qr_code\']').val();
                 letsPairingWithCode(code)
@@ -2720,7 +2721,7 @@ function doTestStart(start, interactive) {
     updateStartButton(true);
     if (start) {
         const ovr = interactive ? {} : { extPanID:$('#extPanID.value').val(),
-            panID: $('#PanID.value').val(),
+            panID: $('#panID.value').val(),
             channel: $('#channel.value').val(),
             port: $('#port.value').val(),
             adapterType: $('#adapterType.value').val(),
@@ -2837,7 +2838,7 @@ socket.on('stateChange', function (id, state) {
     if (state) {
         const match = id.match(/\.info\.(\w+)$/);
         if (match) switch (match[1]) {
-            case `paringMode`:
+            case `pairingMode`:
                 if (state.val) {
                     $('#pairing').addClass('pulse');
                 } else {
