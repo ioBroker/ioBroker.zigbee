@@ -457,7 +457,7 @@ class Zigbee extends adapterCore.Adapter {
             gitVers = (obj?.common?.installedFrom ?? 'unknown').replace('tarball', 'commint');
             if (noReconnect) this.logToPairing(`Installed Version: ${gitVers} (Converters ${zigbeeHerdsmanConvertersPackage.version} Herdsman ${zigbeeHerdsmanPackage.version})`);
             this.log.info(`Installed Version: ${gitVers} (Converters ${zigbeeHerdsmanConvertersPackage.version} Herdsman ${zigbeeHerdsmanPackage.version})`);
-            const result = await this.zbController.start(noReconnect);
+            if (await this.zbController.start(noReconnect) === false) return false;
         } catch (error) {
             this.setState('info.connection', false, true);
             this.logToPairing(`Failed to start Zigbee: ${error && error.message ? error.message : 'no message given'}`)
@@ -490,6 +490,7 @@ class Zigbee extends adapterCore.Adapter {
     }
 
     async tryToReconnect() {
+        this.reconnectTimer && this.clearTimeout(this.reconnectTimer); // only one attempt at a time
         this.reconnectTimer = this.setTimeout(async () => {
             try {
                 const result = await this.testConnection(this.config.port)
