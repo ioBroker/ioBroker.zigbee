@@ -240,24 +240,24 @@ function getModelCard(key, model) {
 
     const cardBody = [];
     const cardHeader = `<div id="model_card_${key}" class="model_overeride"><div id="model_card_${key}" class="card model_override">`;
-    cardBody.push(`<div class="card-title truncate">${legacy} model ${model.model.model}</div>`)
+    cardBody.push(`<div class="card-title truncate">${legacy} model ${escapeHtml(model.model.model)}</div>`)
     cardBody.push(`<div class="card-content"></div><div class="row"><table style="width:100%"><tr><td rowspan=2 style="width:130px">`)
     if (model?.setOptions?.icon) {
-        cardBody.push(`<img src="${model.setOptions.icon}" width="128px">`);
+        cardBody.push(`<img src="${escapeHtml(model.setOptions.icon)}" width="128px">`);
     }
-    else cardBody.push(`<img src="${model.model.icon}" width="128px">`);
+    else cardBody.push(`<img src="${escapeHtml(model.model.icon)}" width="128px">`);
 
     cardBody.push('</td><td style="width:auto"><i class="material-icons small">devices</i></td><td><ul>');
 
     for (const dev of model.devices) {
         const name = dev?.native?.id ?? '0000000000000000';
 
-        cardBody.push(`<li><span class="optionlabel">${dev?.common?.name}</span>${name.startsWith('group') ? name : `0x${name}`}</li>`)
+        cardBody.push(`<li><span class="optionlabel">${escapeHtml(dev?.common?.name)}</span>${escapeHtml(name.startsWith('group') ? name : `0x${name}`)}</li>`)
     }
 
     cardBody.push(`</ul></td><td rowspan="2" style="width:130px">`);
     if (model?.setOptions?.icon)
-        cardBody.push(`<img src="${model.model.icon}" width="128px">`);
+        cardBody.push(`<img src="${escapeHtml(model.model.icon)}" width="128px">`);
     else
         cardBody.push('&nbsp;');
     cardBody.push(`</td></tr><tr><td  style="width:auto"><i class="material-icons small">blur_circular</i></td><td><ul>`);
@@ -267,11 +267,11 @@ function getModelCard(key, model) {
             if (typeof model.setOptions[oKey] === 'object') {
                 const oo = model.setOptions[oKey];
                 for (const ok of Object.keys(oo)) {
-                    cardBody.push(`<li><span class="optionlabel">${ok}</span>${oo[ok] === undefined ? 'not set on model' : oo[ok]}</li>`)
+                    cardBody.push(`<li><span class="optionlabel">${escapeHtml(ok)}</span>${escapeHtml(oo[ok] === undefined ? 'not set on model' : oo[ok])}</li>`)
                 }
             }
             else {
-                cardBody.push(`<li><span class="optionlabel">${oKey}</span>${model.setOptions[oKey] === undefined ? 'not set on model' : model.setOptions[oKey]}</li>`)
+                cardBody.push(`<li><span class="optionlabel">${escapeHtml(oKey)}</span>${escapeHtml(model.setOptions[oKey] === undefined ? 'not set on model' : model.setOptions[oKey])}</li>`)
             }
         }
 
@@ -366,11 +366,11 @@ function updateCardImage(id) {
 ////
 function getCard(dev) {
     if (!dev._id) return '';
-    const title = dev.common.name,
+    const title = escapeHtml(dev.common.name),
         id = (dev._id ? dev._id : ''),
-        type = (dev.common.type ? dev.common.type : 'unknown'),
-        type_url = (dev.common.type ? sanitizeModelParameter(dev.common.type) : 'unknown'),
-        img_src = dev.common.icon || dev.icon,
+        type = escapeHtml(dev.common.type ? dev.common.type : 'unknown'),
+        type_url = escapeHtml(dev.common.type ? sanitizeModelParameter(dev.common.type) : 'unknown'),
+        img_src = escapeHtml(dev.common.icon || dev.icon),
         rooms = [],
         isActive = (dev.common.deactivated ? false : true),
         lang = systemLang || 'en',
@@ -391,8 +391,8 @@ function getCard(dev) {
     const paired = (dev.paired) ? '' : '<i class="material-icons right">leak_remove</i>';
     const rid = id.split('.').join('_');
     const modelUrl = (!type) ? '' : `<a href="https://www.zigbee2mqtt.io/devices/${type_url}.html" target="_blank" rel="noopener noreferrer">${type}</a>`;
-    const groupInfo = dev.groupNames ? `<li><span class="labelinfo">groups:</span><span>${dev.groupNames || ''}</span></li>` : '';
-    const roomInfo = rooms.length ? `<li><span class="labelinfo">rooms:</span><span>${rooms.join(',') || ''}</span></li>` : '';
+    const groupInfo = dev.groupNames ? `<li><span class="labelinfo">groups:</span><span>${escapeHtml(dev.groupNames || '')}</span></li>` : '';
+    const roomInfo = rooms.length ? `<li><span class="labelinfo">rooms:</span><span>${escapeHtml(rooms.join(','))}</span></li>` : '';
     const image = `<img src="${img_src}" width="80px" onerror="this.onerror=null;this.src='img/unavailable.png';">`,
         nwk = (dev.info && dev.info.device) ? dev.info.device.nwk : undefined,
         battery_cls = (isActive ? getBatteryCls(dev.battery) : ''),
@@ -539,7 +539,7 @@ function getCoordinatorCard(dev) {
 
 function getGroupCard(dev) {
     const id = (dev._id ? dev._id : ''),
-        title = dev.common.name,
+        title = escapeHtml(dev.common.name),
         lq = '<div class="col tool"><i class="material-icons icon-green">check_circle</i></div>',
         rooms = [],
         numid = parseInt(id.replace(namespace + '.group_', '')),
@@ -552,8 +552,8 @@ function getGroupCard(dev) {
         }
     }
     devGroups[numid] = dev;
-    const roomInfo = rooms.length ? `<li><span class="labelinfo">rooms:</span><span>${rooms.join(',') || ''}</span></li>` : '';
-    const room = rooms.join(',') || '&nbsp';
+    const roomInfo = rooms.length ? `<li><span class="labelinfo">rooms:</span><span>${escapeHtml(rooms.join(','))}</span></li>` : '';
+    const room = escapeHtml(rooms.join(',')) || '&nbsp';
     let memberCount = 0;
     const info = [`<div style="min-height:88px; font-size: 0.8em; height: 90px; width: 220px; overflow-y: auto" class="truncate"><ul class="groupmembers">`];
     info.push(`<li><span class="labelinfo">Group ${numid}</span></li>`);
@@ -561,7 +561,7 @@ function getGroupCard(dev) {
         info.push(`<li><span class="labelinfo">${_('No devices in group')}</span></li>`);
     } else {
         for (let m = 0; m < dev.memberinfo.length; m++) {
-            info.push(`<li><span align:"left">${dev.memberinfo[m].device}.${dev.memberinfo[m].epid}</span><span align:"right"> ...${dev.memberinfo[m].ieee.slice(-4)}</span></li>`);
+            info.push(`<li><span align:"left">${escapeHtml(`${dev.memberinfo[m].device}.${dev.memberinfo[m].epid}`)}</span><span align:"right"> ...${dev.memberinfo[m].ieee.slice(-4)}</span></li>`);
         }
         memberCount = (dev.memberinfo.length < 8 ? dev.memberinfo.length : 7);
     }
@@ -569,7 +569,7 @@ function getGroupCard(dev) {
     info.push(`              ${roomInfo}</ul>
                 </div>`);
     const infoBtn = `<button name="info" class="left btn-flat btn-small"><i class="material-icons icon-blue">info</i></button>`;
-    const image = `<img src="${dev.common.icon}" width="64px" onerror="this.onerror=null;this.src='img/unavailable.png';">`;
+    const image = `<img src="${escapeHtml(dev.common.icon)}" width="64px" onerror="this.onerror=null;this.src='img/unavailable.png';">`;
     //const dashCard = getDashCard(dev, dev.common.icon, memberCount > 0);
     const header = `<div id="${id}" class="device_200 group devicecard">
                   <div class="card hoverable flipable">
@@ -641,9 +641,9 @@ function getDashCardInfoAndHeight(statesDef) {
         if (stateDef.role.startsWith('switch') && stateDef.write) {
             val = `<span class="switch"><label><input type="checkbox" ${(val) ? 'checked' : ''}><span class="lever"></span></label></span>`;
         } else if (stateDef.role === 'level.dimmer' && stateDef.write) {
-            val = `<span class="range-field dash"><input type="range" min="0" max="100" value="${(val != '') ? val : 0}" /></span>`;
+            val = `<span class="range-field dash"><input type="range" min="0" max="100" value="${escapeHtml((val != '') ? val : 0)}" /></span>`;
         } else if (stateDef.role === 'level.color.temperature' && stateDef.write) {
-            val = `<span class="range-field dash"><input type="range" min="150" max="500" ${(val != undefined) ? `value="${val}"` : ''} /></span>`;
+            val = `<span class="range-field dash"><input type="range" min="150" max="500" ${(val != undefined) ? `value="${escapeHtml(val)}"` : ''} /></span>`;
         } else if (stateDef.type === 'boolean') {
             const disabled = (stateDef.write) ? '' : 'disabled="disabled"';
             if (stateDef.write) val = `<label class="dash"><input type="checkbox" ${(val == true) ? 'checked=\'checked\'' : ''} ${disabled}/><span></span></label>`;
@@ -661,12 +661,12 @@ function getDashCardInfoAndHeight(statesDef) {
                 if (sts.length < 2) return '';
                 options = sts.map((item) => {
                     const v = item.split(':');
-                    return `<option value="${v[0]}" ${(val == v[0]) ? 'selected' : ''}>${v[1]}</option>`;
+                    return `<option value="${escapeHtml(v[0])}" ${(val == v[0]) ? 'selected' : ''}>${escapeHtml(v[1])}</option>`;
                 });
             } else {
                 options = [];
                 for (const [key, value] of Object.entries(stateDef.states)) {
-                    options.push(`<option value="${key}" ${(val == key) ? 'selected' : ''}>${key}</option>`);
+                    options.push(`<option value="${escapeHtml(key)}" ${(val == key) ? 'selected' : ''}>${escapeHtml(key)}</option>`);
                 }
             }
             if (options.length < 2) return '';
@@ -676,23 +676,23 @@ function getDashCardInfoAndHeight(statesDef) {
             // val = `<span class="input-field dash value"><input class="dash value" id="${stateDef.name}" value="${val}"></input></span>`;
         }
         else if (stateDef.type === 'number') {
-            val = `<span class="dash value">${val ? val : 0} ${(stateDef.unit) ? stateDef.unit : ''}</span>`;
+            val = `<span class="dash value">${escapeHtml(`${val ? val : 0} ${(stateDef.unit) ? stateDef.unit : ''}`)}</span>`;
         }
         else {
-            val = `<span class="dash value">${val ? val : '(null)'} ${(stateDef.unit) ? stateDef.unit : ''}</span>`;
+            val = `<span class="dash value">${escapeHtml(`${val ? val : '(null)'} ${(stateDef.unit) ? stateDef.unit : ''}`)}</span>`;
         }
         rv.length++;
-        return `<li><span class="label dash truncate" title="${stateDef.name}">${stateDef.name}</span><span id=${sid} oid=${id} class="state">${val}</span></li>`;
+        return `<li><span class="label dash truncate" title="${escapeHtml(stateDef.name)}">${escapeHtml(stateDef.name)}</span><span id="${escapeHtml(sid)}" oid="${escapeHtml(id)}" class="state">${val}</span></li>`;
     }) : [];
     rv.text = info.join('');
     return rv;
 }
 
 function getDashCard(dev, info, height, groupImage, groupstatus) {
-    const title = dev.common.name,
+    const title = escapeHtml(dev.common.name),
         id = dev._id,
-        type = dev.common.type,
-        img_src = (groupImage ? groupImage : dev.common.icon || dev.icon),
+        type = escapeHtml(dev.common.type || ''),
+        img_src = escapeHtml(groupImage ? groupImage : dev.common.icon || dev.icon),
         isActive = !dev.common.deactivated,
         rooms = [],
         lang = systemLang || 'en';
@@ -1156,7 +1156,7 @@ function updateCard(id, dev) {
     const device = dev ?? devices.find((d) => d._id == id);
     //const card = getCard(dev);
     const dev_block = $(sanitizeID(`#zigbee.0.${id}`));
-    const img = `<img src="${dev.common.icon || dev.icon}" width="80px" onerror="this.onerror=null;this.src='img/unavailable.png';">`;
+    const img = `<img src="${escapeHtml(dev.common.icon || dev.icon)}" width="80px" onerror="this.onerror=null;this.src='img/unavailable.png';">`;
 
     $(`#${sanitizeID(id)} span[id="dName"]`).text(dev.common.name);
     $(`#${sanitizeID(id)} span[id="mName"]`).text(dev.common.name);
@@ -1259,7 +1259,7 @@ function checkFwUpdate() {
         if (!color) {
             color = !disabled ? 'icon-green' : '';
         }
-        return `<button name="fw_update" class="left btn-flat btn-small" title="${hint}" ${disabledAttr}>
+        return `<button name="fw_update" class="left btn-flat btn-small" title="${escapeHtml(hint)}" ${disabledAttr}>
             <i class="material-icons ${color}">${icon}</i></button>`;
     };
     const callback = function (msg) {
@@ -1537,7 +1537,7 @@ async function editDeviceOptions(id, isModel, uiData) {
             switch (expose.type) {
                 case 'numeric':
                     html_options.push(`<div class="input-field  col s5 m5 l5"><input ${disabled}id="option_key_${k}" type="text" class="value" /><label for="option_key_${k}">${_('Option')}</label></div>`)
-                    html_options.push(`<div class="input-field  col s5 m5 l5"><input id="option_value_${k}" type="number"${expose.value_min != undefined ? ' min="'+expose.value_min+'"' : ''}${expose.value_max != undefined ? ' max="'+expose.value_max+'"' : ''}${expose.value_step != undefined ? ' step="'+expose.value_step+'"' : ''} class="value" /><label>${expose.label ? expose.label : 'Value'}</label></div>`)
+                    html_options.push(`<div class="input-field  col s5 m5 l5"><input id="option_value_${k}" type="number"${expose.value_min != undefined ? ' min="'+expose.value_min+'"' : ''}${expose.value_max != undefined ? ' max="'+expose.value_max+'"' : ''}${expose.value_step != undefined ? ' step="'+expose.value_step+'"' : ''} class="value" /><label>${escapeHtml(expose.label ? expose.label : 'Value')}</label></div>`)
                     break;
                 case 'binary':
                 case 'boolean': {
@@ -1548,7 +1548,7 @@ async function editDeviceOptions(id, isModel, uiData) {
                     if (dok.vOn=== undefined) dok.vOn = (expose.value_on === undefined ? 'true' : String(expose.value_on));
                     if (dok.vOff=== undefined) dok.vOff = (expose.value_off === undefined ? 'false' : String(expose.value_off));
                     if (dok.value != dok.vOn) dok.value = dok.vOff;
-                    html_options.push(`<div class="col s5 m5 l5"><a id="option_value_${k}" class="btn-large value">${dok.value}</a></div>`);
+                    html_options.push(`<div class="col s5 m5 l5"><a id="option_value_${k}" class="btn-large value">${escapeHtml(dok.value)}</a></div>`);
                     checkboxButtons.push(`option_value_${k}`);
                     break;
                 }
@@ -1575,7 +1575,7 @@ async function editDeviceOptions(id, isModel, uiData) {
                 }
                 default:
                     html_options.push(`<div class="input-field  col s5 m5 l5"><input ${disabled}id="option_key_${k}" type="text" class="value" /><label for="option_key_${k}">${_('Option')}</label></div>`)
-                    html_options.push(`<div class="input-field  col s5 m5 l5"><input id="option_value_${k}" type="text" class="value" /><label for="option_value_${k}">${expose.label ? expose.label : 'Value'}</label></div>`)
+                    html_options.push(`<div class="input-field  col s5 m5 l5"><input id="option_value_${k}" type="text" class="value" /><label for="option_value_${k}">${escapeHtml(expose.label ? expose.label : 'Value')}</label></div>`)
                     break;
             }
             html_options.push(`<div class="col"><a id="option_rem_${k}" class="btn-large round red " ><i class="material-icons icon-red">remove_circle</i></a></div>`);
@@ -1591,11 +1591,11 @@ async function editDeviceOptions(id, isModel, uiData) {
             $(`#${item}`).click(() => {
                 const key = item.replace('option_value_', '');
                 const dok = device_options[key];
-                const oval = $(`#option_value_${key}`).html();
-                const val = $(`#option_value_${key}`).html()=== dok.vOn ? dok.vOff : dok.vOn;
+                const oval = $(`#option_value_${key}`).text();
+                const val = $(`#option_value_${key}`).text()=== dok.vOn ? dok.vOff : dok.vOn;
                 dok.value = val;
                 //console.warn(`${item} clicked: ${JSON.stringify(dok)} => ${val} from ${oval}`);
-                $(`#${item}`).html(val);
+                $(`#${item}`).text(val);
             });
         }
         for (const k of Object.keys(multiselectoptions)) {
@@ -1658,7 +1658,7 @@ async function editDeviceOptions(id, isModel, uiData) {
             }
             //console.warn(`_legal Keys: ${key}, ${_do[k].key}`)
             if (OptionTypes[_do[k].key] === 'binary') {
-                _do[k].value = $(`#option_value_${k}`).html();
+                _do[k].value = $(`#option_value_${k}`).text();
             }
             else
             {
@@ -1749,7 +1749,7 @@ async function editDeviceOptions(id, isModel, uiData) {
         OptionTypes[option.name] = option.type;
     }
 
-    const imghtml = `<img src="${dialogData.icon}" width="80px">`;
+    const imghtml = `<img src="${escapeHtml(dialogData.icon)}" width="80px">`;
     //console.error(imghtml)
     const selectItems= [''];
     $('#chooseimage').find('input[id=\'d_name\']').val(dialogData.name);
@@ -1882,9 +1882,9 @@ function HtmlFromInDebugMessages(messages, devID, filter) {
                 if (idx==0) {
                     const msgbutton = `<a id="lx_${item.dataID}" class="btn-floating waves-effect waves-light blue tooltipped center-align hoverable translateT" title="Messages from ${new Date(item.dataID).toLocaleTimeString()}"><i class="material-icons large">speaker_notes</i></a>`
                     buttonList.push(item.dataID)
-                    LHtml.push(`<td${rowspan}>${msgbutton}</td><td${rowspan}>${safestring(item.payload)}</td>`);
+                    LHtml.push(`<td${rowspan}>${msgbutton}</td><td${rowspan}>${escapeHtml(safestring(item.payload))}</td>`);
                 }
-                LHtml.push(`<td></td><td${redText}>${safestring(state.payload)}</td><td${state.inError ? idRed: redText}>${state.id}</td><td${state.inError ? idRed : redText}>${state.value}</td><td${redText}>${fne(item)}</td></tr>`);
+                LHtml.push(`<td></td><td${redText}>${escapeHtml(safestring(state.payload))}</td><td${state.inError ? idRed: redText}>${escapeHtml(state.id)}</td><td${state.inError ? idRed : redText}>${escapeHtml(state.value)}</td><td${redText}>${escapeHtml(fne(item))}</td></tr>`);
                 IHtml.unshift(...LHtml)
             }
             if (filter)
@@ -1921,10 +1921,10 @@ function HtmlFromOutDebugMessages(messages, devID, filter) {
                 idx--;
                 if (idx==0) {
                     const msgbutton = `<a id="lx_${item.dataID}" class="btn-floating waves-effect waves-light blue tooltipped center-align hoverable translateT" title="Messages from ${new Date(item.dataID).toLocaleTimeString()}"><i class="material-icons large">speaker_notes</i></a>`
-                    LHtml.push(`<td${rowspan}>${msgbutton}</td><td${rowspan}>${safestring(item.payload)}</td>`);
+                    LHtml.push(`<td${rowspan}>${msgbutton}</td><td${rowspan}>${escapeHtml(safestring(item.payload))}</td>`);
                     buttonList.push(item.dataID)
                 }
-                LHtml.push(`<td${redText}>${state.ep ? state.ep : ''}</td><td${redText}>${state.id}</td><td${redText}>${safestring(state.value)}</td><td${redText}>${safestring(state.payload)}</td><td${redText}>${fne(item)}</td></tr>`);
+                LHtml.push(`<td${redText}>${escapeHtml(state.ep ? state.ep : '')}</td><td${redText}>${escapeHtml(state.id)}</td><td${redText}>${escapeHtml(safestring(state.value))}</td><td${redText}>${escapeHtml(safestring(state.payload))}</td><td${redText}>${escapeHtml(fne(item))}</td></tr>`);
                 IHtml.unshift(...LHtml);
 
             }
@@ -1964,14 +1964,14 @@ function displayDebugMessages(msg) {
             for (const devID of Object.keys(dbgData)) {
                 const dev = devices.find((d) => d._id.endsWith(devID.slice(-16)));
                 if (!dev) continue;
-                const type_url = (dev && dev.common && dev.common.type ? sanitizeModelParameter(dev.common.type) : 'unknown');
-                const image = `<img src="${dev.common.icon || dev.icon}" width="40px" onerror="this.onerror=null;this.src='img/unavailable.png';">`
+                const type_url = escapeHtml(dev && dev.common && dev.common.type ? sanitizeModelParameter(dev.common.type) : 'unknown');
+                const image = `<img src="${escapeHtml(dev.common.icon || dev.icon)}" width="40px" onerror="this.onerror=null;this.src='img/unavailable.png';">`
                 const modelUrl = (type_url === 'unknown') ? 'unknown' : `<a href="https://www.zigbee2mqtt.io/devices/${type_url}.html" target="_blank" rel="noopener noreferrer">${image}</a>`;
-                const devName = (dev && dev.common && dev.common.name) ? dev.common.name : 'unnamed';
+                const devName = escapeHtml((dev && dev.common && dev.common.name) ? dev.common.name : 'unnamed');
                 const button = `<a id="e_${devID}" class="btn-floating waves-effect waves-light green tooltipped center-align hoverable translateT" title="Update debug messages"><i class="material-icons large">sync_problem</i></a>`
                 const dbutton = `<a id="d_${devID}" class="btn-floating waves-effect waves-light red tooltipped center-align hoverable translateT" title="Delete debug messages"><i class="material-icons icon-yellow large">delete_forever</i></a>`;
                 buttonNames.push(devID);
-                Html.push(`<li><table><thead id="dbgtable"><tr><td colspan="4">${devName} (ID: ${devID} Model: ${dev && dev.common ? dev.common.name : 'unknown'})</td><td>${modelUrl}</td><td>${button}</td><td>${dbutton}</td></tr></thead><tbody>`);
+                Html.push(`<li><table><thead id="dbgtable"><tr><td colspan="4">${devName} (ID: ${devID} Model: ${escapeHtml(dev && dev.common ? dev.common.name : 'unknown')})</td><td>${modelUrl}</td><td>${button}</td><td>${dbutton}</td></tr></thead><tbody>`);
                 if (dbgData[devID].IN.length > 0) {
                     const indata = HtmlFromInDebugMessages(dbgData[devID].IN, devID, dbgMsgfilter.has('i_'+devID));
                     Html.push(`${indata.html}`);
@@ -2080,7 +2080,7 @@ function showNamedMessages(messages, title, icon, timestamp) {
     }
     const lihtml = ['```<br><ul>'];
     for (const key of Object.keys(messages)) {
-        lihtml.push(`<li>${key}: ${messages[key]}</li>`)
+        lihtml.push(`<li>${escapeHtml(key)}: ${escapeHtml(messages[key])}</li>`)
     }
     lihtml.push('</ul><br>```')
     $dialogMessage.find('.dialog-text').html(lihtml);
@@ -2169,7 +2169,7 @@ function getDevices() {
                 Array.from(allRooms)
                     .sort()
                     .forEach((item) => {
-                        roomSelector.append(`<li class="device-order-item" data-type="${item}" tabindex="0"><a class="translate" data-lang="${item}">${item}</a></li>`);
+                        roomSelector.append(`<li class="device-order-item" data-type="${escapeHtml(item)}" tabindex="0"><a class="translate" data-lang="${escapeHtml(item)}">${escapeHtml(item)}</a></li>`);
                     });
                 $('#room-filter a').click(function () {
                     $('#room-filter-btn').text($(this).text());
@@ -2409,7 +2409,7 @@ function load(settings, onChange) {
             for (const err of Object.values(errorData.errors))
                 if (err && err.ts && err.count) {
                     const erridx = err.ts.length > 1 ? 1 : 0
-                    errMsgTable.push(`<tr><td>${err.message}</td><td>${err.count}</td><td>${new Date(err.ts[0]).toLocaleTimeString()}</td><td>${new Date(err.ts[erridx]).toLocaleTimeString()}</td><td>${err.timeout ?? 'not set'}</tr>`)
+                    errMsgTable.push(`<tr><td>${escapeHtml(err.message)}</td><td>${err.count}</td><td>${new Date(err.ts[0]).toLocaleTimeString()}</td><td>${new Date(err.ts[erridx]).toLocaleTimeString()}</td><td>${err.timeout ?? 'not set'}</tr>`)
                 }
             errMsgTable.push('</table>');
         }
@@ -2418,7 +2418,7 @@ function load(settings, onChange) {
             for (const err of Object.values(errorData.unknownModels))
                 if (err && err.ts && err.count) {
                     const erridx = err.ts.length > 1 ? 1 : 0
-                    errMsgTable.push(`<tr><td>${err.message}</td><td>${err.count}</td><td>${new Date(err.ts[0]).toLocaleTimeString()}</td><td>${new Date(err.ts[erridx]).toLocaleTimeString()}</td></tr>`)
+                    errMsgTable.push(`<tr><td>${escapeHtml(err.message)}</td><td>${err.count}</td><td>${new Date(err.ts[0]).toLocaleTimeString()}</td><td>${new Date(err.ts[erridx]).toLocaleTimeString()}</td></tr>`)
                 }
             errMsgTable.push('</table>');
         }
@@ -2851,7 +2851,7 @@ socket.on('stateChange', function (id, state) {
                     $('#progress_line').css('width', `0%`);
                 } else {
                     $('#pairing').addClass('pulse');
-                    $('#pairing').html(state.val);
+                    $('#pairing').text(state.val);
                     const percent = 100 - 100 * state.val / ($('#countDown').val() || 60);
                     $('#progress_line').css('width', `${percent}%`);
                 }
@@ -3333,7 +3333,7 @@ function getComPorts(onChange) {
         }
         const element = $('#ports');
         for (let j = 0; j < list.length; j++) {
-            element.append('<li><a href="#!" data-value="' + list[j].comName + '">' + list[j].comName + (list[j].label ? (' [' + list[j].label + ']') : '') + '</a></li>');
+            element.append('<li><a href="#!" data-value="' + escapeHtml(list[j].comName) + '">' + escapeHtml(list[j].comName + (list[j].label ? (' [' + list[j].label + ']') : '')) + '</a></li>');
         }
         $('#ports a').click(function () {
             $('#port').val($(this).data('value'));
@@ -3635,7 +3635,7 @@ function showDevRunInfo(result, text, level) {
 
 function addDevLog(reply) {
     const statusCode = reply.statusCode;
-    let logHtml = '<span>' + JSON.stringify(reply.msg) + '</span><br>';
+    let logHtml = '<span>' + escapeHtml(JSON.stringify(reply.msg)) + '</span><br>';
     if (responseCodes != undefined) {
         const status = Object.keys(responseCodes).find(key => responseCodes[key] === statusCode);
         if (statusCode == 0) {
@@ -3731,7 +3731,7 @@ function list2select(selector, list, selected, getText, getKey, getData) {
             const optionText = (getText) ? getText(j, list[j]) : list[j];
             if (optionText == null) continue;
             const optionData = (getData) ? getData(j, list[j]) : '';
-            element.append(`<option value="${optionKey}"${cls} ${optionData}>${optionText}</option>`);
+            element.append(`<option value="${escapeHtml(optionKey)}"${cls} ${optionData}>${escapeHtml(optionText)}</option>`);
         }
     }
     element.select();
@@ -3744,7 +3744,7 @@ function editGroup(id, name) {
         for (let m=0; m< grp.memberinfo.length; m++) {
             const mi = grp.memberinfo[m];
             if (mi)
-                info = info.concat(`<li class="collection-item"><label><input id="member_${m}" type="checkbox" checked="checked"/><span for="member_${m}">${mi.device} Endpoint ${mi.epid} (${mi.ieee})</span></label></li>`);
+                info = info.concat(`<li class="collection-item"><label><input id="member_${m}" type="checkbox" checked="checked"/><span for="member_${m}">${escapeHtml(`${mi.device} Endpoint ${mi.epid} (${mi.ieee})`)}</span></label></li>`);
         }
     }
     $('#groupedit').find('.collection').html(info);
@@ -4105,7 +4105,7 @@ function prepareBindingDialog(bind_src) {
                 if (device == '') {
                     return 'disabled';
                 } else if (device.icon) {
-                    return `data-icon="${device.icon}"`;
+                    return `data-icon="${escapeHtml(device.icon)}"`;
                 } else {
                     return '';
                 }
@@ -4175,7 +4175,7 @@ function prepareBindingDialog(bind_src) {
             if (device == '') {
                 return 'disabled';
             } else if (device.icon) {
-                return `data-icon="${device.icon}"`;
+                return `data-icon="${escapeHtml(device.icon)}"`;
             } else {
                 return '';
             }
@@ -4320,7 +4320,7 @@ function showHerdsmanBinding(searchentry) {
     for (const source of Object.values(herdsmanBindings)) {
         const source_dev = devices.find((d) => source.address == d.info.device.ieee);
         if (!source_dev) continue;
-        const source_icon = (source_dev?.icon) ? `<img src="${source_dev.icon}" width="64px">` : '';
+        const source_icon = (source_dev?.icon) ? `<img src="${escapeHtml(source_dev.icon)}" width="64px">` : '';
         //const cardParts = [];
         const s_ep = source_dev?.info?.endpoints?.find((ep) => ep.ID == source.endpoint)
         const s_epName = s_ep ? s_ep.epName : source.endpoint;
@@ -4329,19 +4329,19 @@ function showHerdsmanBinding(searchentry) {
             const cardParts = [];
             const target_dev = devices.find((d) => binding.address == d.info.device.ieee);
             if (searchentry && (!source_dev.common?.name?.toLowerCase().includes(searchentry) || target_dev?.common?.name?.toLowerCase().includes(searchentry))) continue;
-            const target_icon = (target_dev?.icon) ? `<img src="${target_dev.icon}" width="64px">` : '';
+            const target_icon = (target_dev?.icon) ? `<img src="${escapeHtml(target_dev.icon)}" width="64px">` : '';
             const t_ep = target_dev?.info?.endpoints?.find((ep) => ep.ID == binding.endpoint)
             const t_epName = t_ep ? t_ep.epName : binding.endpoint;
             const src_id = source.endpoint > 0 ? `${source.address}.${s_epName}` : `group_${source.address}`;
             const dst_id = binding.endpoint > 0 ? `${binding.address}.${t_epName}` : `group_${binding.address}`;
             //console.warn(`going through bindings with ${src_id} ->${dst_id} `)
             cardParts.push(`<div id="SID_${source.address}_EP${source.endpoint}_TID_${binding.address}_EP${binding.endpoint}" class="binding"><div class="card binding">`);
-            cardParts.push(`<div class="card-title truncate">${source_dev?.common?.name}${source.endpoint> 0 ? ' Endpoint ' + s_epName : ''} <i class="small material-icons bottom">forward</i> ${target_dev?.common?.name}${binding.endpoint> 0 ? ' Endpoint ' + t_epName : ''}</div>`)
+            cardParts.push(`<div class="card-title truncate">${escapeHtml(source_dev?.common?.name)}${source.endpoint> 0 ? ' Endpoint ' + escapeHtml(s_epName) : ''} <i class="small material-icons bottom">forward</i> ${escapeHtml(target_dev?.common?.name)}${binding.endpoint> 0 ? ' Endpoint ' + escapeHtml(t_epName) : ''}</div>`)
             cardParts.push(`<div class="card-content">`)
             cardParts.push(`<i class="left i-binding">${source_icon}</i>`);
             cardParts.push(`<i class="right i-binding">${target_icon}</i>`);
             for (const cluster of binding.clusters.map(findClName)) {
-                cardParts.push(`<li><span class="label">Cluster:</span></span>${cluster}</li>`);
+                cardParts.push(`<li><span class="label">Cluster:</span></span>${escapeHtml(cluster)}</li>`);
             }
             for (let cnt = binding.clusters.length; cnt<6;cnt++) {
                 cardParts.push(`<br>`);
@@ -4475,12 +4475,13 @@ function genDevInfo(device) {
     const mapped = (device && device.info) ? device.info.mapped : undefined;
     const endpoints = (device && device.info) ? device.info.endpoints : [];
     if (!dev) return `<div class="truncate">${_('No info')}</div>`;
-    const genRow = function (name, value, refresh) {
-        if (value === undefined) {
+    // the values come from the device, only `html` is taken as it is
+    const genRow = function (name, value, html) {
+        if (value === undefined && html === undefined) {
             return '';
         } else {
             const label = `${name=='' ? '&nbsp;' : name + ':'}`;
-            return `<li><span class="label">${label.replace('_',' ')}</span><span>${value}</span></li>`;
+            return `<li><span class="label">${escapeHtml(label).replace('_',' ').replace('&amp;nbsp;', '&nbsp;')}</span><span>${html === undefined ? escapeHtml(value) : html}</span></li>`;
         }
     };
     const genRowValues = function (name, value) {
@@ -4488,18 +4489,18 @@ function genDevInfo(device) {
             let label = `${name=='' ? '&nbsp;' : name + ':'}`;
             try {
                 return value.map((val) => {
-                    const row = `<li><span class="label">${label}</span><span>${val}</span></li>`;
+                    const row = `<li><span class="label">${label}</span><span>${escapeHtml(val)}</span></li>`;
                     label = '';
                     return row;
                 }).join('');
             }
             catch {
-                return `<li><span class="label">${label}</span><span>${JSON.stringify(value)}</span></li>`
+                return `<li><span class="label">${label}</span><span>${escapeHtml(JSON.stringify(value))}</span></li>`
             }
         }
         else return '';
     };
-    const modelUrl = (!mapped) ? '' : `<a href="https://www.zigbee2mqtt.io/devices/${sanitizeModelParameter(mapped.model)}.html" target="_blank" rel="noopener noreferrer">${mapped.model}</a>`;
+    const modelUrl = (!mapped) ? '' : `<a href="https://www.zigbee2mqtt.io/devices/${escapeHtml(sanitizeModelParameter(mapped.model))}.html" target="_blank" rel="noopener noreferrer">${escapeHtml(mapped.model)}</a>`;
     const mappedInfo = [];
     if (mapped) {
         mappedInfo.push(
@@ -4507,7 +4508,7 @@ function genDevInfo(device) {
                 <ul>`);
         for (const item in mapped) {
             if (item == 'model' && mapped.model != 'group')
-                mappedInfo.push(genRow(item,modelUrl));
+                mappedInfo.push(genRow(item, undefined, modelUrl));
             else
                 if (typeof mapped[item] != 'object') mappedInfo.push(genRow(item,mapped[item]));
         }
@@ -4529,7 +4530,7 @@ function genDevInfo(device) {
             </div>`;
     }
     const imgSrc = mapped?.model == 'group' ? mapped.icon : device.icon || device.common.icon;
-    const imgInfo = (imgSrc) ? `<img src=${imgSrc} width='150px' onerror="this.onerror=null;this.src='img/unavailable.png';"><div class="divider"></div>` : '';
+    const imgInfo = (imgSrc) ? `<img src="${escapeHtml(imgSrc)}" width='150px' onerror="this.onerror=null;this.src='img/unavailable.png';"><div class="divider"></div>` : '';
     const info =[
         `<div class="col ${device.memberinfo != undefined ? 's12 m12 l12 xl12':'s12 m6 l6 xl6'}">
             ${imgInfo}
@@ -4552,7 +4553,7 @@ function genDevInfo(device) {
         info.push(`</div>
         </div>`);
     }
-    else info.push(`${genRow('configured', (device.isConfigured), true)}</ul>
+    else info.push(`${genRow('configured', device.isConfigured)}</ul>
             </div>
         </div>
         <div class="col s12 m6 l6 xl6">

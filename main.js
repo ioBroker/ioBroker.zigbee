@@ -411,7 +411,7 @@ class Zigbee extends adapterCore.Adapter {
                 if (keys) {
                     this.logToPairing(`overriding zigbee options with:`);
                     for (const k of keys) {
-                        this.logToPairing(`${k} : ${zo[k]}`)
+                        this.logToPairing(`${k} : ${k === 'precfgkey' ? '***' : zo[k]}`)
                     }
                 }
                 this.zbController.configure(this.getZigbeeOptions(zo));

@@ -147,7 +147,9 @@ You can thank the authors by these links:
 
 -----------------------------------------------------------------------------------------------------
 ## Changelog
-### **WORK IN PROCESS**
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Some values are masked in the debug log and in `info.pairingMessage`
+* (@GermanBluefox) The admin tab shows special characters in names and values correctly
 * (nonixnarrez) Fix multiple devices sharing the same image
 * (asgothian). Added device / model option: ignore_announce - set a specific device or model to not report / act on 'device_announce' messages.
 
