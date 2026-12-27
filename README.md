@@ -151,7 +151,9 @@ You can thank the authors by these links:
 * (@GermanBluefox) Some values are masked in the debug log and in `info.pairingMessage`
 * (@GermanBluefox) The admin tab shows special characters in names and values correctly
 * (nonixnarrez) Fix multiple devices sharing the same image
-* (asgothian). Added device / model option: ignore_announce - set a specific device or model to not report / act on 'device_announce' messages.
+* (Schimi1983) Reconnect after a failed start or a loss during the start (#3080)
+* (Schimi1983) Fix the pairing buttons after the first pairing and the proposed group ID
+* (asgothian) Added device / model option: ignore_announce - set a specific device or model to not report / act on 'device_announce' messages.
 
 
 ### 3.6.4 (2026-12-25)
