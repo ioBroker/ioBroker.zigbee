@@ -147,14 +147,13 @@ You can thank the authors by these links:
 
 -----------------------------------------------------------------------------------------------------
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.6.5 (2026-12-27)
 * (@GermanBluefox) Some values are masked in the debug log and in `info.pairingMessage`
 * (@GermanBluefox) The admin tab shows special characters in names and values correctly
 * (nonixnarrez) Fix multiple devices sharing the same image
 * (Schimi1983) Reconnect after a failed start or a loss during the start (#3080)
 * (Schimi1983) Fix the pairing buttons after the first pairing and the proposed group ID
 * (asgothian) Added device / model option: ignore_announce - set a specific device or model to not report / act on 'device_announce' messages.
-
 
 ### 3.6.4 (2026-12-25)
 * (reloxx13) Fix reporting of local coordinator serial ports to js-controller 8.
@@ -178,11 +177,6 @@ You can thank the authors by these links:
 * (schimi1983) performance tweaks
 * (schimi1983) Updated documentation
 * (schimi1983) Use custom firmware files
-
-### 3.5.5 (2026-08-06)
-* (kropipd) Improved handling for device configuration
-* (bueste) Respond to unsolicited OTA messages
-* (asgothian) ZH 10.8, ZHC 26.92.0 or newer
 
 Older changelog entries can be found [here](CHANGELOG_OLD.md).
 
