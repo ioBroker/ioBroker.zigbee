@@ -168,6 +168,8 @@ class Zigbee extends adapterCore.Adapter {
     }
 
     async onReady() {
+        // On the slave of a redundant pair everything is loaded, but it connects when its host is the master
+        await this.redundancy?.whenActive?.();
 
         const dbActive = await this.getForeignState(`system.adapter.${this.namespace}.logLevel`);
         this.debugActive = (dbActive && dbActive.val === 'debug');

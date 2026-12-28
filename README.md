@@ -147,6 +147,9 @@ You can thank the authors by these links:
 
 -----------------------------------------------------------------------------------------------------
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, this is useful with a coordinator in the network. A coordinator on USB belongs to one host: use the mode `none` there, a second one with the same network is not tested
+
 ### 3.6.5 (2026-12-27)
 * (@GermanBluefox) Some values are masked in the debug log and in `info.pairingMessage`
 * (@GermanBluefox) The admin tab shows special characters in names and values correctly
