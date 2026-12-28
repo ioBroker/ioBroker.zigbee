@@ -199,7 +199,7 @@ class Zigbee extends adapterCore.Adapter {
         // !!AE: This needs fixing  - we do not want to invalidate the cache, we want to remove the device.
         //
         this.zbController.on('leave', () => this.deviceManagement.invalidateDeviceCache());
-        this.zbController.on('announce', this.stController.announceDevice.bind(this));
+        //this.zbController.on('announce', this.stController.announceDevice.bind(this));
         this.zbController.on('pairing', this.onPairing.bind(this));
         this.zbController.on('event', this.stController.onZigbeeEvent.bind(this.stController));
         this.zbController.on('msg', this.stController.onZigbeeEvent.bind(this.stController));
@@ -490,8 +490,13 @@ class Zigbee extends adapterCore.Adapter {
     }
 
     async tryToReconnect() {
-        this.reconnectTimer && this.clearTimeout(this.reconnectTimer); // only one attempt at a time
+
+        if (this.reconnectTimer) {
+            this.log.warn(`duplicate reconnect timers - ignoring the new timer`);
+            return;
+        }
         this.reconnectTimer = this.setTimeout(async () => {
+            this.reconnectTimer = undefined;
             try {
                 const result = await this.testConnection(this.config.port)
                 if (result.error) {
