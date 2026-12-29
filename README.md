@@ -147,6 +147,13 @@ You can thank the authors by these links:
 
 -----------------------------------------------------------------------------------------------------
 ## Changelog
+### **WORK IN PROGRESS
+* (asgothian) Removed value masking in debug log and `info.pairingMessage`
+* (asgothian) Fix/Rewrite of group functionality (Issue #3105)
+* (asgothian) Added visual warning when using default Network Key
+* (asgothian) multiple minor bugfixess
+* (asgothian) manual download of icons through the adapter settings clears download lock for previously unavailable files
+
 ### 3.6.5 (2026-12-27)
 * (@GermanBluefox) Some values are masked in the debug log and in `info.pairingMessage`
 * (@GermanBluefox) The admin tab shows special characters in names and values correctly
