@@ -411,8 +411,13 @@ class Zigbee extends adapterCore.Adapter {
                 if (keys) {
                     this.logToPairing(`overriding zigbee options with:`);
                     for (const k of keys) {
-                        this.logToPairing(`${k} : ${k === 'precfgkey' ? '***' : zo[k]}`)
+                        // this is done on manual start only, which means whichever process triggers this has information on the
+                        // enctyption already. Also, the information stays in the pairing-message only for a moment,
+                        // eliminating any need for masking
+                        this.logToPairing(`${k} : ${zo[k]}`);
+                        // this.logToPairing(`${k} : ${k === 'precfgkey' ? '***' : zo[k]}`)
                     }
+                    this.logToPairing('...');
                 }
                 this.zbController.configure(this.getZigbeeOptions(zo));
                 response.status = await this.doConnect(true);
