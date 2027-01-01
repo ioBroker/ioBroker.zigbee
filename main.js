@@ -597,6 +597,7 @@ class Zigbee extends adapterCore.Adapter {
 
     async onZigbeeAdapterReady() {
         this.reconnectTimer && this.clearTimeout(this.reconnectTimer);
+        this.reconnectTimer = undefined;
         this.log.info(`Zigbee started`);
         // https://github.com/ioBroker/ioBroker.zigbee/issues/668
         const extPanIdFix = this.config.extPanIdFix ? this.config.extPanIdFix : false;
