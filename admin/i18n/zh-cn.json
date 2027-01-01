@@ -46,7 +46,7 @@
     "JoinBlocklistText": "具有这些 IEEE 地址的设备在尝试入网时会被拒绝：在任何询问之前就会被送走，也不会为其创建对象。更改立即生效，无需重启。列表不会移除已在网络中的设备，请在设备列表中删除它。",
     "Let's pairing!": "开始配对!",
     "Map view config": "配置组网页面",
-    "Name": "名称",
+    "Name": "姓名",
     "Needs value": "需要价值",
     "Network map": "组网状态",
     "No devices on the blocklist.": "黑名单中没有设备。",
