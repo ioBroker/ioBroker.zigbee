@@ -770,19 +770,19 @@ function setDashStates(id, state) {
 }
 
 function hookControls() {
-    $('input[type=\'checkbox\']').change(function (event) {
+    $('#devices input[type=\'checkbox\']').change(function (event) {
         const val = $(this).is(':checked');
         const id = $(this).parents('.state').attr('oid');
         sendToWrapper(namespace, 'setState', {id: id, val: val}, function (data) {
         });
     });
-    $('input[type=\'radio\']').change(function (event) {
+    $('#devices input[type=\'radio\']').change(function (event) {
         const val = $(this).is(':checked');
         const id = $(this).parents('.state').attr('oid');
         sendToWrapper(namespace, 'setState', {id: id, val: val}, function (data) {
         });
     });
-    $('input[type=\'range\']').change(function (event) {
+    $('#devices input[type=\'range\']').change(function (event) {
         const val = $(this).val();
         const id = $(this).parents('.state').attr('oid');
         sendToWrapper(namespace, 'setState', {id: id, val: val}, function (data) {
@@ -1227,7 +1227,12 @@ function showDevices() {
     const element = $('#devices');
 
     if ($('tab-main')) try {
-        shuffleInstance = devices && devices.length ? new Shuffle(element, {
+        if (shuffleInstance && devices.length) {
+            // a new instance would leave the resize listener of the old one behind
+            shuffleInstance.resetItems();
+            shuffleInstance.update(); // the number of columns
+        }
+        else shuffleInstance = devices && devices.length ? new Shuffle(element, {
             itemSelector: '.devicecard',
             sizer: '.js-shuffle-sizer',
         }) : undefined;
@@ -2192,7 +2197,7 @@ function getDevices() {
         clearTimeout(lockout.timeoutid);
     }
 
-    setTimeout(() => {
+    lockout.timeoutid = setTimeout(() => {
         lockout.isActive = true;
         lockout.timeoutid = undefined;
         sendForData();
@@ -3200,6 +3205,7 @@ function showNetworkMap(devices, map) {
 
         if (tabOrSettings) {
             //console.warn(`building network`);
+            network?.destroy();
             network = new vis.Network(container, data, networkOptions);
         }
 
@@ -4833,6 +4839,7 @@ function reconfigureDevice(id) {
 const warnLevel = {
     extPanID : function(v) { return !(v && v.toLowerCase().trim()!='dddddddddddddddd')},
     channel: function(v) { const num = parseInt(v); return !(num==11 || num==15 || num==20 || num==25)},
+    precfgkey: function(v) { return !(v && v.toUpperCase().trim()!='01030507090B0D0F00020406080A0C0E')},
 }
 const validatableKeys = ['channel', 'precfgkey', 'extPanID', 'panID'];
 

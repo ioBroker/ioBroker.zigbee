@@ -201,7 +201,7 @@ class Zigbee extends adapterCore.Adapter {
         // !!AE: This needs fixing  - we do not want to invalidate the cache, we want to remove the device.
         //
         this.zbController.on('leave', () => this.deviceManagement.invalidateDeviceCache());
-        this.zbController.on('announce', this.stController.announceDevice.bind(this));
+        //this.zbController.on('announce', this.stController.announceDevice.bind(this));
         this.zbController.on('pairing', this.onPairing.bind(this));
         this.zbController.on('event', this.stController.onZigbeeEvent.bind(this.stController));
         this.zbController.on('msg', this.stController.onZigbeeEvent.bind(this.stController));
@@ -413,8 +413,13 @@ class Zigbee extends adapterCore.Adapter {
                 if (keys) {
                     this.logToPairing(`overriding zigbee options with:`);
                     for (const k of keys) {
-                        this.logToPairing(`${k} : ${k === 'precfgkey' ? '***' : zo[k]}`)
+                        // this is done on manual start only, which means whichever process triggers this has information on the
+                        // enctyption already. Also, the information stays in the pairing-message only for a moment,
+                        // eliminating any need for masking
+                        this.logToPairing(`${k} : ${zo[k]}`);
+                        // this.logToPairing(`${k} : ${k === 'precfgkey' ? '***' : zo[k]}`)
                     }
+                    this.logToPairing('...');
                 }
                 this.zbController.configure(this.getZigbeeOptions(zo));
                 response.status = await this.doConnect(true);
@@ -492,8 +497,13 @@ class Zigbee extends adapterCore.Adapter {
     }
 
     async tryToReconnect() {
-        this.reconnectTimer && this.clearTimeout(this.reconnectTimer); // only one attempt at a time
+
+        if (this.reconnectTimer) {
+            this.log.warn(`duplicate reconnect timers - ignoring the new timer`);
+            return;
+        }
         this.reconnectTimer = this.setTimeout(async () => {
+            this.reconnectTimer = undefined;
             try {
                 const result = await this.testConnection(this.config.port)
                 if (result.error) {
