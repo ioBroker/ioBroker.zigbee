@@ -164,6 +164,13 @@
     "stopBeforeUpdate": true,
     "dataFolder": "zigbee_%INSTANCE%",
     "compact": true,
+    "redundancy": {
+      "supportedModes": [
+        "cold",
+        "warm"
+      ],
+      "mode": "cold"
+    },
     "connectionType": "local",
     "dataSource": "push",
     "tier": 2,
