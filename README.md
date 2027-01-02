@@ -147,7 +147,8 @@ You can thank the authors by these links:
 
 -----------------------------------------------------------------------------------------------------
 ## Changelog
-### **WORK IN PROGRESS
+### **WORK IN PROGRESS**
+* (@Apollon77) Revised all texts and the translations
 * (asgothian) Removed value masking in debug log and `info.pairingMessage`
 * (asgothian) Fix/Rewrite of group functionality (Issue #3105)
 * (asgothian) Added visual warning when using default Network Key
