@@ -148,12 +148,14 @@ You can thank the authors by these links:
 -----------------------------------------------------------------------------------------------------
 ## Changelog
 ### **WORK IN PROGRESS**
+* (@Apollon77) Revised all texts and the translations
 * (asgothian) Removed value masking in debug log and `info.pairingMessage`
 * (asgothian) Fix/Rewrite of group functionality (Issue #3105)
 * (asgothian) Added visual warning when using default Network Key
 * (asgothian) multiple minor bugfixess
 * (asgothian) manual download of icons through the adapter settings clears download lock for previously unavailable files
 * (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, this is useful with a coordinator in the network. A coordinator on USB belongs to one host: use the mode `none` there, a second one with the same network is not tested
+* (@Apollon77) Fixed the model filter of the local data tab in languages other than English
 
 ### 3.6.5 (2026-12-27)
 * (@GermanBluefox) Some values are masked in the debug log and in `info.pairingMessage`
