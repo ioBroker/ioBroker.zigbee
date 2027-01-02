@@ -2632,9 +2632,8 @@ function load(settings, onChange) {
             if (e.which === 13) addToJoinBlocklist();
         });
         $('#model-filter a').click(function () {
-            const t = $(this).text();
-            $('#model-filter-btn').text(t);
-            switch (t) {
+            $('#model-filter-btn').text($(this).text());
+            switch ($(this).attr('data-lang')) {
                 case 'Groups':
                     LocalDataDisplayValues.filterMethod = function(a) { return models[a].model.model== 'group'};
                     break;
