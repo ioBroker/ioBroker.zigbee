@@ -169,10 +169,7 @@
         "cold",
         "warm"
       ],
-      "mode": "warm",
-      "hostSpecific": [
-        "port"
-      ]
+      "mode": "cold"
     },
     "connectionType": "local",
     "dataSource": "push",

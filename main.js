@@ -1212,6 +1212,10 @@ class Zigbee extends adapterCore.Adapter {
     }
 
     async getDeviceInformation(id) {
+        if (!this.zbController) {
+            // on the slave of a redundant pair there is no zigbee database before its host is the master
+            return { deviceObjects: [], models: { byUID : {}, UIDbyModel: {} } };
+        }
         const roomsEnum = await this.getEnumsAsync('enum.rooms') || {};
         const objects = (id ? [await this.getObjectAsync(id)] : await this.getDevicesAsync());
         const all_states = id ? await this.getStatesAsync(id + '.*') : await this.getStatesAsync('*');

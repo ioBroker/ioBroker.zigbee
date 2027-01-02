@@ -154,8 +154,8 @@ You can thank the authors by these links:
 * (asgothian) Added visual warning when using default Network Key
 * (asgothian) multiple minor bugfixess
 * (asgothian) manual download of icons through the adapter settings clears download lock for previously unavailable files
-* (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, this is useful with a coordinator in the network. A coordinator on USB belongs to one host: use the mode `none` there, a second one with the same network is not tested
 * (@Apollon77) Fixed the model filter of the local data tab in languages other than English
+* (@GermanBluefox) Prepared for a redundant pair of js-controller: the mode `warm` can be selected, default is `cold`. Experimental and not tested with a real Zigbee network. Only for one network coordinator that both hosts use. With a coordinator on USB use the mode `none`. Two coordinators with the same network are not supported
 
 ### 3.6.5 (2026-12-27)
 * (@GermanBluefox) Some values are masked in the debug log and in `info.pairingMessage`
