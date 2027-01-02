@@ -2591,9 +2591,8 @@ function load(settings, onChange) {
                 LocalDataDisplayValues.searchTimeout = setTimeout(() => { LocalDataDisplayValues.searchTimeout = null; showLocalData(); }, 250);
         });
         $('#model-sort a').click(function () {
-            const t = $(this).text();
-            $('#model-sort-btn').text(t);
-            switch (t) {
+            $('#model-sort-btn').text($(this).text());
+            switch ($(this).attr('data-lang')) {
                 case 'by type':
                     LocalDataDisplayValues.sortMethod = function(a,b) {
                         if (models[a].model?.type == models[b].model?.type) return (models[a].model?.model > models[b].model?.model ? 1 : -1);
@@ -2601,13 +2600,14 @@ function load(settings, onChange) {
                     };
                     break;
 
-                case 'by device count':
+                case 'by option count':
                     LocalDataDisplayValues.sortMethod = function(a,b) {
-                        if (models[a].setOptions?.length == models[b].setOptions?.length) return (models[a].model?.model > models[b].model?.model ? 1 : -1);
-                        return (models[a].setOptions?.length > models[b].setOptions?.length?1:-1);
+                        const optionCount = key => Object.keys(models[key].setOptions || {}).length;
+                        if (optionCount(a) == optionCount(b)) return (models[a].model?.model > models[b].model?.model ? 1 : -1);
+                        return (optionCount(a) > optionCount(b) ? 1 : -1);
                     };
                     break;
-                case 'by option count':
+                case 'by device count':
                     LocalDataDisplayValues.sortMethod = function(a,b) {
                         if (models[a].devices?.length == models[b].devices?.length) return (models[a].model?.model > models[b].model?.model ? 1 : -1);
                         return (models[a].devices?.length > models[b].devices?.length ? 1 : -1);
