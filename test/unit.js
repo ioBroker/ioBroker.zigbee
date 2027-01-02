@@ -8,6 +8,7 @@ tests.unit(path.join(__dirname, '..'));
 
 const assert = require('node:assert/strict');
 const ZigbeeController = require('../lib/zigbeecontroller');
+const Groups = require('../lib/pluginGroups');
 const Module = require('node:module');
 const originalLoad = Module._load;
 let LocalConfig;
@@ -358,4 +359,158 @@ it('manual removals win over an in-flight restoration add', async () => {
         await f.controller.restoreDeviceGroups(f.device);
         assert.equal(f.present.has(1), false);
     }
+});
+
+function groupMessagesFixture() {
+    const replies = [];
+    const adapter = {
+        namespace: 'zigbee.0',
+        onLog(level, message) {
+            if (level === 'warn') replies.push({ warning: message });
+        },
+        sendTo(from, command, message, callback) {
+            replies.push({ from, command, message, callback });
+        },
+    };
+    const groups = new Groups(adapter);
+    groups.debugActive = false;
+    const f = {
+        groups, replies,
+        syncCalls: [], syncGate: null,
+        removed: [], deletedObjects: [],
+    };
+    groups.zbController = {
+        verifyGroupExists: async id => ({ groupID: id }),
+        removeDevFromGroup: async (...args) => {
+            f.removed.push(args);
+            return {};
+        },
+        removeGroupById: async id => {
+            f.removedGroup = id;
+        },
+    };
+    groups.stController = {
+        localConfig: { updateDeviceName() {} },
+        deleteObj: async id => {
+            f.deletedObjects.push(id);
+        },
+    };
+    groups.removeGroupMemberStateList = async id => {
+        f.removedStates = id;
+    };
+    groups.syncGroups = async (changed, ids) => {
+        f.syncCalls.push({ changed, ids });
+        if (f.syncGate) await f.syncGate;
+    };
+    return f;
+}
+
+const tick = () => new Promise(resolve => setImmediate(resolve));
+
+describe('group message replies', () => {
+    it('deleteGroup answers the caller after removing the group', async () => {
+        const f = groupMessagesFixture();
+        const callback = () => {};
+        f.groups.onMessage({
+            from: 'system.adapter.script.0', command: 'deleteGroup', message: 7, callback,
+        });
+        await tick();
+        const replies = f.replies.filter(reply => reply.command === 'deleteGroup');
+        assert.equal(replies.length, 1);
+        assert.deepEqual(replies[0].message, {});
+        assert.equal(replies[0].callback, callback);
+        assert.equal(f.removedGroup, 7);
+        assert.deepEqual(f.deletedObjects, ['group_7']);
+        assert.equal(f.removedStates, 7);
+    });
+
+    it('deleteGroup answers with the error message when removal fails', async () => {
+        const f = groupMessagesFixture();
+        f.groups.zbController.removeGroupById = async () => {
+            throw new Error('remove failed');
+        };
+        f.groups.onMessage({
+            from: 'system.adapter.script.0', command: 'deleteGroup', message: 7, callback: () => {},
+        });
+        await tick();
+        assert.deepEqual(f.replies.filter(reply => reply.command === 'deleteGroup').map(reply => reply.message), [
+            { error: 'remove failed' },
+        ]);
+        assert.deepEqual(f.deletedObjects, []);
+        assert.equal(f.removedStates, undefined);
+    });
+
+    it('renameGroup answers only after syncGroups finishes', async () => {
+        const f = groupMessagesFixture();
+        let release;
+        f.syncGate = new Promise(resolve => {
+            release = resolve;
+        });
+        const callback = () => {};
+        f.groups.onMessage({
+            from: 'system.adapter.script.0', command: 'renameGroup', message: { id: 20, name: 'Hallway' }, callback,
+        });
+        await tick();
+        assert.equal(f.replies.filter(reply => reply.command === 'renameGroup').length, 0);
+        assert.deepEqual(f.syncCalls, [{ changed: false, ids: [20] }]);
+        release();
+        await tick();
+        const replies = f.replies.filter(reply => reply.command === 'renameGroup');
+        assert.equal(replies.length, 1);
+        assert.deepEqual(replies[0].message, {});
+        assert.equal(replies[0].callback, callback);
+    });
+
+    it('renameGroup answers with the error message when it throws', async () => {
+        const f = groupMessagesFixture();
+        f.groups.zbController.removeDevFromGroup = async () => {
+            throw new Error('member failed');
+        };
+        f.groups.onMessage({
+            from: 'system.adapter.script.0', command: 'renameGroup',
+            message: { id: 20, name: 'Hallway', remove: [{ id: '00124b0000000001', ep: 1 }] },
+            callback: () => {},
+        });
+        await tick();
+        assert.deepEqual(f.replies.filter(reply => reply.command === 'renameGroup').map(reply => reply.message), [
+            { error: 'member failed' },
+        ]);
+        assert.deepEqual(f.syncCalls, []);
+    });
+
+    it('renameGroup forwards removeDevFromGroup errors after syncing', async () => {
+        const f = groupMessagesFixture();
+        f.groups.zbController.removeDevFromGroup = async () => ({ error: 'Failed to remove member' });
+        f.groups.onMessage({
+            from: 'system.adapter.script.0', command: 'renameGroup',
+            message: { id: 20, name: 'Hallway', remove: [{ id: '00124b0000000001', ep: 1 }] },
+            callback: () => {},
+        });
+        await tick();
+        assert.deepEqual(f.syncCalls, [{ changed: false, ids: [20] }]);
+        assert.deepEqual(f.replies.filter(reply => reply.command === 'renameGroup').map(reply => reply.message), [
+            { error: 'Failed to remove member' },
+        ]);
+    });
+
+    it('verifyGroupExists lets coordinator errors reach the rename caller', async () => {
+        const f = fixture();
+        f.controller.herdsman.getGroupByID = () => {
+            throw new Error('database broken');
+        };
+        await assert.rejects(() => f.controller.verifyGroupExists(3), /database broken/);
+    });
+
+    it('addDevToGroup reports the Error message instead of an empty object', async () => {
+        const f = fixture();
+        f.controller.resolveEntity = async id => id === 2
+            ? { mapped: f.group }
+            : { device: f.device, endpoint: f.endpoint, options: {} };
+        f.endpoint.addToGroup = async () => {
+            throw new Error('radio timeout');
+        };
+        f.controller.updateDeviceGroups = () => {};
+        const result = await f.controller.addDevToGroup(f.device.ieeeAddr, 2);
+        assert.equal(result.error, `Failed to add ${f.device.ieeeAddr}  to group 2: radio timeout`);
+    });
 });
