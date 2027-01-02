@@ -8,7 +8,7 @@
     "COM port name": "Seriële poort of netwerkadres",
     "Cancel": "Annuleren",
     "Channel": "Radiokanaal",
-    "ChannelChangeText": "Het kanaal bepaalt de radiofrequentie in de 2,4-GHz-band. Wijzig het om conflicten met bestaande wifi-netwerken te voorkomen. <b>Na een kanaalwijziging moeten alle apparaten opnieuw worden gekoppeld!</b>",
+    "ChannelChangeText": "Het kanaal bepaalt de radiofrequentie in de 2,4-GHz-band. Wijzig het om conflicten met bestaande wifi-netwerken te voorkomen. <b>Na een kanaalwijziging moeten apparaten die de wijziging niet volgen opnieuw worden gekoppeld.</b>",
     "Check firmware updates": "Controleren op firmware-updates",
     "Check if your Command needs to submit a value. For example, cmd 'write' needs the value you want to write to your device.": "Aanvinken als de opdracht een waarde moet verzenden. De opdracht 'write' heeft bijvoorbeeld de waarde nodig die naar het apparaat moet worden geschreven.",
     "Choose type": "Type kiezen",

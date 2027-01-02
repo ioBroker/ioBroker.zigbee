@@ -8,7 +8,7 @@
     "COM port name": "Porta seriale o indirizzo di rete",
     "Cancel": "Annulla",
     "Channel": "Canale radio",
-    "ChannelChangeText": "Il canale imposta la frequenza radio nella banda dei 2,4 GHz. Può essere cambiato per evitare conflitti con le reti Wi-Fi esistenti. <b>Dopo un cambio di canale tutti i dispositivi devono essere accoppiati di nuovo!</b>",
+    "ChannelChangeText": "Il canale imposta la frequenza radio nella banda dei 2,4 GHz. Può essere cambiato per evitare conflitti con le reti Wi-Fi esistenti. <b>Dopo un cambio di canale i dispositivi che non seguono il cambio devono essere accoppiati di nuovo.</b>",
     "Check firmware updates": "Verifica aggiornamenti firmware",
     "Check if your Command needs to submit a value. For example, cmd 'write' needs the value you want to write to your device.": "Selezionare se il comando deve inviare un valore. Ad esempio, il comando 'write' richiede il valore da scrivere nel dispositivo.",
     "Choose type": "Scegli il tipo",

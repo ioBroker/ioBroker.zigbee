@@ -8,7 +8,7 @@
     "COM port name": "Serieller Anschluss oder Netzwerkadresse",
     "Cancel": "Abbrechen",
     "Channel": "Funkkanal",
-    "ChannelChangeText": "Der Kanal legt die Funkfrequenz im 2,4-GHz-Band fest. Er kann geändert werden, um Konflikte mit vorhandenen WLAN-Netzwerken zu vermeiden. <b>Nach einem Kanalwechsel müssen alle Geräte neu angelernt werden!</b>",
+    "ChannelChangeText": "Der Kanal legt die Funkfrequenz im 2,4-GHz-Band fest. Er kann geändert werden, um Konflikte mit vorhandenen WLAN-Netzwerken zu vermeiden. <b>Nach einem Kanalwechsel müssen Geräte, die dem Wechsel nicht folgen, neu angelernt werden.</b>",
     "Check firmware updates": "Auf Firmware-Updates prüfen",
     "Check if your Command needs to submit a value. For example, cmd 'write' needs the value you want to write to your device.": "Aktivieren, wenn der Befehl einen Wert senden muss. Zum Beispiel braucht der Befehl 'write' den Wert, der in das Gerät geschrieben werden soll.",
     "Choose type": "Typ auswählen",

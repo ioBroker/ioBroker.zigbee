@@ -8,7 +8,7 @@
     "COM port name": "串口或网络地址",
     "Cancel": "取消",
     "Channel": "信道",
-    "ChannelChangeText": "信道决定 2.4 GHz 频段中使用的无线频率。可以更改信道以避免与现有 WLAN 网络冲突。<b>更改信道后，所有设备都必须重新配对！</b>",
+    "ChannelChangeText": "信道决定 2.4 GHz 频段中使用的无线频率。可以更改信道以避免与现有 WLAN 网络冲突。<b>更改信道后，未跟随切换的设备必须重新配对。</b>",
     "Check firmware updates": "检查固件更新",
     "Check if your Command needs to submit a value. For example, cmd 'write' needs the value you want to write to your device.": "如果命令需要发送一个值，请勾选此项。例如，命令 'write' 需要写入设备的值。",
     "Choose type": "选择类型",

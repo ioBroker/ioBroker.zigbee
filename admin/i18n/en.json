@@ -8,7 +8,7 @@
     "COM port name": "Serial port or network address",
     "Cancel": "Cancel",
     "Channel": "Radio channel",
-    "ChannelChangeText": "The channel sets the radio frequency in the 2.4 GHz band. Change it to avoid conflicts with existing WLAN networks. <b>After a channel change, all devices must be paired again!</b>",
+    "ChannelChangeText": "The channel sets the radio frequency in the 2.4 GHz band. Change it to avoid conflicts with existing WLAN networks. <b>After a channel change, devices that do not follow the change must be paired again.</b>",
     "Check firmware updates": "Check firmware updates",
     "Check if your Command needs to submit a value. For example, cmd 'write' needs the value you want to write to your device.": "Check this if the command needs to send a value. For example, the command 'write' needs the value to write to the device.",
     "Choose type": "Choose type",
