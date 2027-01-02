@@ -231,10 +231,17 @@ function updateFoldModel(model, devices, options) {
     return m;
 }
 
+/** Number of options of a model as the card shows it: the entries of `setOptions.options` count one by one */
+function countModelOptions(setOptions) {
+    if (!setOptions) return 0;
+    const nested = setOptions.options;
+    return Object.keys(setOptions).length + (typeof nested === 'object' && nested != null ? Object.keys(nested).length - 1 : 0);
+}
+
 function getModelCard(key, model) {
     //const key = model.model.model;
     //console.warn(`getmodeldata: model is ${key}, sO: ${JSON.stringify(model.setOptions)}`);
-    const numOptions = Object.keys(model.setOptions).length + ((typeof model.setOptions.options === 'object' && model.setOptions.options != null) ? Object.keys(model.setOptions.options).length-1 : 0);
+    const numOptions = countModelOptions(model.setOptions);
     const legacy = model.setOptions?.options?.legacy ? 'Legacy' : 'Exposed'
     // const devtxt = (model.devices.length) ? `${model.model.type}${model.devices.length > 1 ? 's' : ''}` : '';
 
@@ -327,7 +334,7 @@ function showLocalData() {
     element.find('.model_override').remove();
 
     // implement sorting and filtering
-    for (const key of sortAndFilter(models)) {
+    for (const key of sortAndFilter()) {
         element.append(getModelCard(key, models[key]).join(''));
     }
     rebindLocalDataButtons();
@@ -2602,7 +2609,7 @@ function load(settings, onChange) {
 
                 case 'by option count':
                     LocalDataDisplayValues.sortMethod = function(a,b) {
-                        const optionCount = key => Object.keys(models[key].setOptions || {}).length;
+                        const optionCount = key => countModelOptions(models[key].setOptions);
                         if (optionCount(a) == optionCount(b)) return (models[a].model?.model > models[b].model?.model ? 1 : -1);
                         return (optionCount(a) > optionCount(b) ? 1 : -1);
                     };
